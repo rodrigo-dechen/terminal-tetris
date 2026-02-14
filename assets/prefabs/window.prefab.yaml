@@ -1,0 +1,13 @@
+# Janela padrão
+name: Window
+
+entity:
+  components:
+    - UIWindow:
+        title: "Window"
+        closeable: false
+
+    - component: components/layout-window.comp.yaml
+      overrides:
+        width: 30
+        height: 15

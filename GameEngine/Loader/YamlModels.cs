@@ -1,0 +1,116 @@
+namespace TerminalGameEngine.Loader;
+
+/// <summary>
+/// Modelos para deserializacao de arquivos YAML.
+/// Representam a estrutura "crua" do YAML antes de virar objetos C#.
+/// </summary>
+
+// ============================================
+// Base - campos comuns a todos os tipos
+// ============================================
+
+public class YamlBase
+{
+    public string? Namespace { get; set; }
+    public List<string>? Using { get; set; }
+    public string? Name { get; set; }
+    public string? Description { get; set; }
+}
+
+// ============================================
+// Scene (.scene.yaml)
+// ============================================
+
+public class YamlScene : YamlBase
+{
+    public List<string>? Systems { get; set; }
+    public List<YamlEntity>? Entities { get; set; }
+}
+
+// ============================================
+// Prefab (.prefab.yaml)
+// ============================================
+
+public class YamlPrefab : YamlBase
+{
+    public List<string>? Tags { get; set; }
+    public YamlEntityDefinition? Entity { get; set; }
+}
+
+// ============================================
+// Component (.comp.yaml)
+// ============================================
+
+public class YamlComponent : YamlBase
+{
+    public string? Component { get; set; }
+    public string? Extends { get; set; }  // heranca de outro .comp.yaml
+    public Dictionary<string, object>? Properties { get; set; }
+}
+
+// ============================================
+// Entity (usado em scenes e prefabs)
+// ============================================
+
+public class YamlEntity
+{
+    public string? Name { get; set; }
+    public YamlPosition? Position { get; set; }
+    public string? Prefab { get; set; }
+    public YamlOverrides? Overrides { get; set; }
+    public List<Dictionary<string, object>>? Components { get; set; }
+    public List<YamlEntity>? Children { get; set; }
+}
+
+public class YamlEntityDefinition
+{
+    public List<Dictionary<string, object>>? Components { get; set; }
+    public List<YamlEntity>? Children { get; set; }
+}
+
+// ============================================
+// Tipos auxiliares
+// ============================================
+
+public class YamlPosition
+{
+    public float X { get; set; }
+    public float Y { get; set; }
+}
+
+public class YamlOverrides
+{
+    public YamlPosition? Position { get; set; }
+    public List<Dictionary<string, object>>? Components { get; set; }
+}
+
+public class YamlColor
+{
+    public int R { get; set; }
+    public int G { get; set; }
+    public int B { get; set; }
+}
+
+// ============================================
+// Game Config (game.yaml)
+// ============================================
+
+public class YamlGameConfig
+{
+    public string? Name { get; set; }
+    public string? Version { get; set; }
+    public string? InitialScene { get; set; }
+    public YamlGameSettings? Settings { get; set; }
+}
+
+public class YamlGameSettings
+{
+    public int Fps { get; set; } = 60;
+    public YamlTerminalSettings? Terminal { get; set; }
+}
+
+public class YamlTerminalSettings
+{
+    public int Width { get; set; } = 80;
+    public int Height { get; set; } = 24;
+}

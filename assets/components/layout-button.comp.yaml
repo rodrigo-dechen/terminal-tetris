@@ -1,0 +1,9 @@
+# Estilo padrão de botão
+name: LayoutButton
+component: UILayout
+
+properties:
+  borderEnabled: false
+  textColor: { r: 255, g: 255, b: 255 }
+  focusColor: { r: 255, g: 255, b: 0 }
+  textAlign: center

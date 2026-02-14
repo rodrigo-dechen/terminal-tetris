@@ -1,0 +1,9 @@
+# Label (texto simples)
+name: Label
+
+entity:
+  components:
+    - UILabel:
+        text: "Label"
+
+    - component: components/layout-label.comp.yaml

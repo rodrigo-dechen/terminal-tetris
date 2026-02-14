@@ -1,0 +1,9 @@
+# Configuração do jogo
+name: Terminal Tetris
+version: 1.0.0
+
+# Cena inicial
+initialScene: assets/scenes/main.scene.yaml
+
+settings:
+  fps: 60

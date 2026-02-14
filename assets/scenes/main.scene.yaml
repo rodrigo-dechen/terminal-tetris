@@ -1,0 +1,31 @@
+# Cena principal do Tetris
+namespace: TerminalTetris.Scenes
+using:
+  - TGE.Components
+  - TerminalTetris.Components
+
+name: Main
+description: Cena principal do jogo
+
+systems:
+  - EventSystem
+  - RenderSystem
+
+entities:
+  # Camera
+  - name: camera
+    components:
+      - Camera:
+          terminalX: 0
+          terminalY: 0
+          width: 45
+          height: 26
+
+  # Board do Tetris
+  - name: board
+    position: { x: 16, y: 2 }
+    components:
+      - TetrisBoard:
+          boardWidth: 12
+          boardHeight: 22
+      - GameBase: {}

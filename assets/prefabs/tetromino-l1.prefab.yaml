@@ -1,0 +1,24 @@
+# Tetromino L - Rotação 1
+name: TetrominoL1
+
+entity:
+  components:
+    - TetrominoData:
+        type: L
+        color: { r: 255, g: 165, b: 0 }
+        rotationIndex: 1
+        nextRotation: tetromino-l2.prefab.yaml
+        prevRotation: tetromino-l0.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 255, g: 165, b: 0 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 1, 1, 0
+            - 0, 1, 0, 0
+            - 0, 1, 0, 0
+

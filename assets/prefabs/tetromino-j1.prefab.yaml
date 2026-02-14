@@ -1,0 +1,24 @@
+# Tetromino J - Rotação 1
+name: TetrominoJ1
+
+entity:
+  components:
+    - TetrominoData:
+        type: J
+        color: { r: 0, g: 0, b: 255 }
+        rotationIndex: 1
+        nextRotation: tetromino-j2.prefab.yaml
+        prevRotation: tetromino-j0.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 0, g: 0, b: 255 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 1, 0, 0
+            - 0, 1, 0, 0
+            - 0, 1, 1, 0
+

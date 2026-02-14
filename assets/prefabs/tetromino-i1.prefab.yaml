@@ -1,0 +1,24 @@
+# Tetromino I - Rotação 1 (vertical)
+name: TetrominoI1
+
+entity:
+  components:
+    - TetrominoData:
+        type: I
+        color: { r: 0, g: 255, b: 255 }
+        rotationIndex: 1
+        nextRotation: tetromino-i0.prefab.yaml
+        prevRotation: tetromino-i0.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 0, g: 255, b: 255 }
+          pixels:
+            - 0, 1, 0, 0
+            - 0, 1, 0, 0
+            - 0, 1, 0, 0
+            - 0, 1, 0, 0
+

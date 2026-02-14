@@ -1,0 +1,10 @@
+# Botão destacado (primário) - herda de layout-button
+name: LayoutButtonPrimary
+extends: assets/components/layout-button.comp.yaml
+
+# Só o que muda do pai (textColor, focusColor, textAlign vem do button base)
+properties:
+  borderEnabled: true
+  borderStyle: bold
+  borderColor: { r: 0, g: 150, b: 255 }
+  backgroundColor: { r: 0, g: 80, b: 160 }

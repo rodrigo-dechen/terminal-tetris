@@ -1,0 +1,11 @@
+# Estilo padrão de fieldset
+name: LayoutFieldset
+component: UILayout
+
+properties:
+  borderEnabled: true
+  borderStyle: single
+  borderColor: { r: 150, g: 150, b: 150 }
+  backgroundColor: { r: 30, g: 30, b: 40 }
+  textColor: { r: 200, g: 200, b: 200 }
+  padding: 1

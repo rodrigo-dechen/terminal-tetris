@@ -1,0 +1,14 @@
+# Botão destacado (primário)
+name: ButtonPrimary
+
+entity:
+  components:
+    - UIButton:
+        text: "[ Button ]"
+        clickEvent: ""
+
+    - component: components/layout-button-primary.comp.yaml
+
+    - UIFocusable:
+        tabIndex: 0
+        enabled: true

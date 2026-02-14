@@ -1,0 +1,24 @@
+# Tetromino T - Rotação 3 (270°)
+name: TetrominoT3
+
+entity:
+  components:
+    - TetrominoData:
+        type: T
+        color: { r: 128, g: 0, b: 128 }
+        rotationIndex: 3
+        nextRotation: tetromino-t0.prefab.yaml
+        prevRotation: tetromino-t2.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 128, g: 0, b: 128 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 1, 0, 0
+            - 0, 1, 1, 0
+            - 0, 1, 0, 0
+

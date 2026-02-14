@@ -1,0 +1,7 @@
+# Estilo padrão de label
+name: LayoutLabel
+component: UILayout
+
+properties:
+  borderEnabled: false
+  textColor: { r: 200, g: 200, b: 200 }

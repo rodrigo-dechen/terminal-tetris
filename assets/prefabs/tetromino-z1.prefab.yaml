@@ -1,0 +1,24 @@
+# Tetromino Z - Rotação 1
+name: TetrominoZ1
+
+entity:
+  components:
+    - TetrominoData:
+        type: Z
+        color: { r: 255, g: 0, b: 0 }
+        rotationIndex: 1
+        nextRotation: tetromino-z0.prefab.yaml
+        prevRotation: tetromino-z0.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 255, g: 0, b: 0 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 0, 1, 0
+            - 0, 1, 1, 0
+            - 0, 1, 0, 0
+

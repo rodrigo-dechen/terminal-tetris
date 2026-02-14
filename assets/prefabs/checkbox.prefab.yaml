@@ -1,0 +1,18 @@
+# Checkbox
+name: Checkbox
+
+entity:
+  components:
+    - UICheckbox:
+        label: "Option"
+        changeEvent: ""
+
+    - component: components/layout-label.comp.yaml
+
+    - UIFocusable:
+        tabIndex: 0
+        enabled: true
+
+    - UIValue:
+        type: bool
+        value: false

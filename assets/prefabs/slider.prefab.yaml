@@ -1,0 +1,25 @@
+# Slider
+name: Slider
+
+entity:
+  components:
+    - UISlider:
+        label: "Value:"
+        changeEvent: ""
+
+    - component: components/layout-label.comp.yaml
+      overrides:
+        width: 20
+
+    - UIFocusable:
+        tabIndex: 0
+        enabled: true
+
+    - UIRange:
+        min: 0
+        max: 100
+        step: 1
+
+    - UIValue:
+        type: float
+        value: 50

@@ -1,0 +1,15 @@
+# Fieldset (agrupador)
+name: Fieldset
+
+entity:
+  components:
+    - UIFieldset:
+        title: "Group"
+
+    - component: components/layout-fieldset.comp.yaml
+      overrides:
+        width: 20
+        height: 10
+
+    - UICollapsible:
+        collapsed: false

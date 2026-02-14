@@ -1,0 +1,7 @@
+# Label com cor suave - herda de layout-label
+name: LayoutLabelMuted
+extends: assets/components/layout-label.comp.yaml
+
+# Só muda a cor do texto
+properties:
+  textColor: { r: 80, g: 80, b: 80 }

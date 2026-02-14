@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+
+# IDEs
+.idea/
+.vs/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Rider
+*.DotSettings
+*.DotSettings.user
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# Misc
+Lembrete para o futuro.txt

@@ -1,0 +1,24 @@
+# Tetromino O - Não rotaciona
+name: TetrominoO
+
+entity:
+  components:
+    - TetrominoData:
+        type: O
+        color: { r: 255, g: 255, b: 0 }
+        rotationIndex: 0
+        nextRotation: tetromino-o.prefab.yaml  # Aponta pra si mesmo
+        prevRotation: tetromino-o.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 255, g: 255, b: 0 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 0, 0, 0
+            - 0, 1, 1, 0
+            - 0, 1, 1, 0
+

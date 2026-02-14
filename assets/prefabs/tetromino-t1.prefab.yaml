@@ -1,0 +1,24 @@
+# Tetromino T - Rotação 1 (90°)
+name: TetrominoT1
+
+entity:
+  components:
+    - TetrominoData:
+        type: T
+        color: { r: 128, g: 0, b: 128 }
+        rotationIndex: 1
+        nextRotation: tetromino-t2.prefab.yaml
+        prevRotation: tetromino-t0.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 128, g: 0, b: 128 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 1, 0, 0
+            - 1, 1, 0, 0
+            - 0, 1, 0, 0
+

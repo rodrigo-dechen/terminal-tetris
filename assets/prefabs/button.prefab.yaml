@@ -1,0 +1,14 @@
+# Botão padrão
+name: Button
+
+entity:
+  components:
+    - UIButton:
+        text: "[ Button ]"
+        clickEvent: ""
+
+    - component: components/layout-button.comp.yaml
+
+    - UIFocusable:
+        tabIndex: 0
+        enabled: true

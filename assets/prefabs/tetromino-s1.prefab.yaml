@@ -1,0 +1,24 @@
+# Tetromino S - Rotação 1
+name: TetrominoS1
+
+entity:
+  components:
+    - TetrominoData:
+        type: S
+        color: { r: 0, g: 255, b: 0 }
+        rotationIndex: 1
+        nextRotation: tetromino-s0.prefab.yaml
+        prevRotation: tetromino-s0.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 0, g: 255, b: 0 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 1, 0, 0
+            - 0, 1, 1, 0
+            - 0, 0, 1, 0
+

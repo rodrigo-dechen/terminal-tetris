@@ -1,0 +1,27 @@
+# Tetromino T - Rotacao 0
+namespace: TerminalTetris.Components
+using:
+  - TGE.Components
+
+name: TetrominoT0
+
+entity:
+  components:
+    - TetrominoData:
+        type: T
+        color: { r: 128, g: 0, b: 128 }
+        rotationIndex: 0
+        nextRotation: tetromino-t1.prefab.yaml
+        prevRotation: tetromino-t3.prefab.yaml
+
+    - Sprite:
+        image:
+          width: 4
+          height: 4
+          char: "[]"
+          color: { r: 128, g: 0, b: 128 }
+          pixels:
+            - 0, 0, 0, 0
+            - 0, 0, 0, 0
+            - 1, 1, 1, 0
+            - 0, 1, 0, 0
