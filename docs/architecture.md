@@ -15,7 +15,7 @@ Game.Run()
     |
     +---> Setup()
     |         |
-    |         +---> Terminal.Setup()      # Configura o terminal
+    |         +---> Terminal.Setup()      # Configura o terminal (cross-platform)
     |         +---> InputListener.Start() # Inicia captura de input
     |         +---> Scene.Run()           # Ativa a cena inicial
     |
@@ -140,6 +140,16 @@ Entity.AddEntity() detecta ciclos na hierarquia:
 // A -> B -> C
 // C.AddEntity(A) → throw InvalidOperationException (ciclo detectado)
 ```
+
+## Terminal (Cross-Platform)
+
+O Terminal e cross-platform — funciona em Windows, Linux e macOS:
+
+- **Windows**: P/Invoke para kernel32.dll (habilitar ANSI, controlar echo)
+- **Linux/macOS**: ANSI nativo + stty para controlar echo
+- **Cleanup**: ProcessExit e CancelKeyPress restauram o terminal ao sair
+
+A deteccao de plataforma usa `RuntimeInformation.IsOSPlatform()` — um unico binario funciona em todos os sistemas.
 
 ## Loop e DeltaTime
 

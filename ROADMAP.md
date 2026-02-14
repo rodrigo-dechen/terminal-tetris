@@ -63,7 +63,7 @@ TerminalTetris/
 
 ### Engine
 - [x] Game Loop com DeltaTime e controle de FPS
-- [x] Terminal (cores RGB, cursor, buffer)
+- [x] Terminal (cores RGB, cursor, buffer, cross-platform)
 - [x] Input Listener (SharpHook)
 - [x] Sistema ECS (Entity, Component, Scene)
 - [x] Sistema de Eventos completo:
@@ -219,9 +219,10 @@ Solucao: Pool de Prefabs
 
 ## Fase 4 - Cross-Platform
 
-- [ ] Abstrair chamadas do kernel32.dll (Windows)
-- [ ] Implementar alternativas para Linux/Mac
-- [ ] Testar em diferentes terminais
+- [x] Abstrair chamadas do kernel32.dll (Windows) com RuntimeInformation.IsOSPlatform
+- [x] Implementar alternativas para Linux/Mac (stty para echo/icanon)
+- [x] Cleanup do terminal no exit (ProcessExit + CancelKeyPress)
+- [ ] Testar em diferentes terminais (Linux, macOS, WSL)
 
 ---
 

@@ -45,6 +45,20 @@ public static class Terminal
         DisableEcho();
         DisableCursor();
 
+        // Restaura terminal ao sair (importante no Unix — senão fica sem echo)
+        AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+        {
+            EnableEcho();
+            EnableCursor();
+            Flush();
+        };
+        Console.CancelKeyPress += (_, _) =>
+        {
+            EnableEcho();
+            EnableCursor();
+            Flush();
+        };
+
         try
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -60,33 +74,94 @@ public static class Terminal
 
     private static void EnableVirtualTerminalProcessing()
     {
-        var handle = GetStdHandle(-11); // STD_OUTPUT_HANDLE
-        if (GetConsoleMode(handle, out uint mode))
+        // Linux/macOS suportam ANSI nativamente — nada a fazer
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return;
+
+        try
         {
-            mode |= 0x0004; // ENABLE_VIRTUAL_TERMINAL_PROCESSING
-            SetConsoleMode(handle, mode);
+            var handle = GetStdHandle(-11); // STD_OUTPUT_HANDLE
+            if (GetConsoleMode(handle, out uint mode))
+            {
+                mode |= 0x0004; // ENABLE_VIRTUAL_TERMINAL_PROCESSING
+                SetConsoleMode(handle, mode);
+            }
+        }
+        catch
+        {
+            // Windows Terminal moderno já suporta ANSI.
+            // Se P/Invoke falhar, ANSI provavelmente funciona mesmo assim.
         }
     }
 
     public static void DisableEcho()
     {
-        var handle = GetStdHandle(STD_INPUT_HANDLE);
-        if (GetConsoleMode(handle, out uint mode))
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            mode &= ~ENABLE_ECHO_INPUT;
-            mode &= ~ENABLE_LINE_INPUT;
-            SetConsoleMode(handle, mode);
+            try
+            {
+                var handle = GetStdHandle(STD_INPUT_HANDLE);
+                if (GetConsoleMode(handle, out uint mode))
+                {
+                    mode &= ~ENABLE_ECHO_INPUT;
+                    mode &= ~ENABLE_LINE_INPUT;
+                    SetConsoleMode(handle, mode);
+                }
+            }
+            catch { /* Fallback: echo pode continuar ativo */ }
+        }
+        else
+        {
+            RunStty("-echo -icanon");
         }
     }
 
     public static void EnableEcho()
     {
-        var handle = GetStdHandle(STD_INPUT_HANDLE);
-        if (GetConsoleMode(handle, out uint mode))
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            mode |= ENABLE_ECHO_INPUT;
-            mode |= ENABLE_LINE_INPUT;
-            SetConsoleMode(handle, mode);
+            try
+            {
+                var handle = GetStdHandle(STD_INPUT_HANDLE);
+                if (GetConsoleMode(handle, out uint mode))
+                {
+                    mode |= ENABLE_ECHO_INPUT;
+                    mode |= ENABLE_LINE_INPUT;
+                    SetConsoleMode(handle, mode);
+                }
+            }
+            catch { /* Fallback: echo continua no estado atual */ }
+        }
+        else
+        {
+            RunStty("echo icanon");
+        }
+    }
+
+    /// <summary>
+    /// Executa stty no Unix (Linux/macOS) para configurar o terminal.
+    /// stty é o padrão POSIX — disponível em todo Linux e macOS.
+    /// </summary>
+    private static void RunStty(string args)
+    {
+        try
+        {
+            var process = new global::System.Diagnostics.Process
+            {
+                StartInfo = new global::System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = "/bin/stty",
+                    Arguments = args,
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                }
+            };
+            process.Start();
+            process.WaitForExit(1000); // 1s timeout — stty é instantâneo
+        }
+        catch
+        {
+            // stty não disponível ou falhou — degrada graciosamente
         }
     }
 
