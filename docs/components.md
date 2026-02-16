@@ -107,15 +107,23 @@ var resultado = imagemFundo.Merge(imagemFrente, offsetX, offsetY);
 
 ### Pixel
 
-Representa um caractere com cor.
+Representa um caractere com cor. O tamanho visual e ajustado na hora do Draw pelo pixelWidth.
 
 ```csharp
 // Pixel(chars, foregroundColor, backgroundColor)
 var pixel = new Pixel("[]", new RgbColor(255, 255, 0));  // Amarelo
 var pixel = new Pixel("##", new RgbColor(255, 0, 0), new RgbColor(0, 0, 0));
+var pixel = new Pixel("X");  // Chars = "X", ajustado pelo FitToWidth no Draw
+```
 
-// Caractere unico e duplicado automaticamente
-var pixel = new Pixel("X");  // Vira "XX"
+### FitToWidth
+
+O Pixel guarda os chars originais. Na hora de desenhar, `FitToWidth` ajusta ao `pixelWidth` usando repeticao ciclica:
+
+```csharp
+Pixel.FitToWidth("[]", 5);  // → "[][]["
+Pixel.FitToWidth("X", 2);   // → "XX"
+Pixel.FitToWidth("[]", 1);  // → "["
 ```
 
 ### RgbColor
@@ -138,8 +146,8 @@ Define a area visivel da cena. Apenas entidades dentro da camera sao renderizada
 ```csharp
 var camera = new Camera();
 camera.SetConfigs(
-    x: 0,       // Posicao X inicial
-    y: 0,       // Posicao Y inicial
+    x: 0,       // Posicao X no terminal
+    y: 0,       // Posicao Y no terminal
     width: 40,  // Largura em pixels
     height: 20  // Altura em pixels
 );
@@ -147,7 +155,16 @@ camera.SetConfigs(
 entity.AddComponent(camera);
 ```
 
-**Multiplas cameras**: Voce pode ter varias cameras para splitscreen ou minimaps.
+### PixelWidth (override por camera)
+
+Cada camera pode ter seu proprio pixelWidth. Se nao definido, usa `Game.DefaultPixelWidth` (do game.yaml):
+
+```csharp
+camera.PixelWidth = 1;  // UI com 1 char por pixel (override)
+// Se nao setado → usa Game.DefaultPixelWidth (default: 2)
+```
+
+**Multiplas cameras**: Voce pode ter varias cameras para splitscreen ou minimaps. Cada uma pode ter pixelWidth diferente.
 
 ## Events
 

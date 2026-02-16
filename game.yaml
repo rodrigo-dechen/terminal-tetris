@@ -7,3 +7,4 @@ initialScene: assets/scenes/main.scene.yaml
 
 settings:
   fps: 60
+  pixelWidth: 2

@@ -90,8 +90,10 @@ public class Image
 		return result;
 	}
 
-	public void Draw()
+	public void Draw(int pixelWidth = 0)
 	{
+		if (pixelWidth <= 0) pixelWidth = Game.DefaultPixelWidth;
+
 		var    prevLine  = 0;
 		Pixel? prevPixel = null;
 
@@ -101,7 +103,7 @@ public class Image
 		foreach (var (x, y, index) in PixelStreamer(X1, Y1, X2, Y2))
 		{
 			var currentPixel = (image?[index] ?? GetEmptyPixel());
-			currentPixel.Draw(prevPixel);
+			currentPixel.Draw(pixelWidth, prevPixel);
 			prevPixel = currentPixel;
 
 			var currentLine = (int) MathF.Floor(((index + 1) / Width));

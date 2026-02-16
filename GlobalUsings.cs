@@ -1,4 +1,3 @@
-// Aliases globais para namespaces
-// Permite usar TGE.Components em vez de TerminalGameEngine.Components
-
-global using TGE = TerminalGameEngine;
+// Aliases globais para o projeto Tetris
+// Quando a engine for separada, adicionar aqui:
+// global using TGE = TerminalGameEngine;

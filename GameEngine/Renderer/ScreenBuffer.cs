@@ -45,8 +45,10 @@ public class ScreenBuffer
     /// <summary>
     /// Renderiza apenas os pixels que mudaram
     /// </summary>
-    public void Render(int offsetX = 0, int offsetY = 0)
+    public void Render(int offsetX = 0, int offsetY = 0, int pixelWidth = 0)
     {
+        if (pixelWidth <= 0) pixelWidth = Game.DefaultPixelWidth;
+
         DirtyPixels = 0;
         Pixel? lastPixel = null;
         int lastX = -999, lastY = -999;
@@ -67,19 +69,19 @@ public class ScreenBuffer
                     // Só move cursor se não for sequencial
                     if (x != lastX + 1 || y != lastY)
                     {
-                        Terminal.SetCursorPosition(offsetX + x * 2, offsetY + y);
+                        Terminal.SetCursorPosition(offsetX + x * pixelWidth, offsetY + y);
                     }
 
                     if (current != null)
                     {
-                        current.Draw(lastPixel);
+                        current.Draw(pixelWidth, lastPixel);
                         lastPixel = current;
                     }
                     else
                     {
                         // Pixel vazio
                         Terminal.ResetColors();
-                        Terminal.Write("  ");
+                        Terminal.Write(new string(' ', pixelWidth));
                         lastPixel = null;
                     }
 

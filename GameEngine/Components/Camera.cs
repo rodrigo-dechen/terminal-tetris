@@ -37,6 +37,17 @@ public class Camera : Component
         set { _height = value; EnsureBuffer(); }
     }
 
+    /// <summary>
+    /// Largura do pixel em caracteres do terminal.
+    /// Se nao setado, usa Game.DefaultPixelWidth (configurado em game.yaml).
+    /// </summary>
+    private int? _pixelWidth;
+    public int PixelWidth
+    {
+        get => _pixelWidth ?? Game.DefaultPixelWidth;
+        set => _pixelWidth = value;
+    }
+
     public Camera SetConfigs(int terminalX, int terminalY, int width, int height)
     {
         _tX = terminalX;
@@ -115,23 +126,23 @@ public class Camera : Component
                 if (!PixelsEqual(current, previous))
                 {
                     // Só move cursor se não for sequencial
-                    int screenX = _tX + x * 2;
+                    int screenX = _tX + x * PixelWidth;
                     int screenY = _tY + y;
 
-                    if (screenX != lastX + 2 || screenY != lastY)
+                    if (screenX != lastX + PixelWidth || screenY != lastY)
                     {
                         Terminal.SetCursorPosition(screenX, screenY);
                     }
 
                     if (current != null)
                     {
-                        current.Draw(lastPixel);
+                        current.Draw(PixelWidth, lastPixel);
                         lastPixel = current;
                     }
                     else
                     {
                         Terminal.ResetColors();
-                        Terminal.Write("  ");
+                        Terminal.Write(new string(' ', PixelWidth));
                         lastPixel = null;
                     }
 

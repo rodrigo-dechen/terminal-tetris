@@ -13,6 +13,12 @@ public class Game
 	private string? initialScenePath;
 	private YamlGameConfig? config;
 
+	/// <summary>
+	/// Largura default do pixel em caracteres do terminal.
+	/// Configuravel via game.yaml (settings.pixelWidth). Default: 2.
+	/// </summary>
+	public static int DefaultPixelWidth { get; private set; } = 2;
+
 	public Game() {}
 
 	public Game(Scene scene)
@@ -68,6 +74,7 @@ public class Game
 
 		// Aplica configurações
 		Loop.Fps = config?.Settings?.Fps ?? 60;
+		DefaultPixelWidth = config?.Settings?.PixelWidth ?? 2;
 
 		// Carrega cena inicial
 		Scene? scene = null;

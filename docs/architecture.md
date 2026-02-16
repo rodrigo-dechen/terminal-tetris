@@ -151,6 +151,57 @@ O Terminal e cross-platform — funciona em Windows, Linux e macOS:
 
 A deteccao de plataforma usa `RuntimeInformation.IsOSPlatform()` — um unico binario funciona em todos os sistemas.
 
+## Renderizacao e pixelWidth
+
+Caracteres de terminal sao ~2x mais altos que largos. Para pixels ficarem "quadrados", cada pixel ocupa mais de 1 caractere de largura.
+
+O `pixelWidth` controla quantos caracteres do terminal cada pixel ocupa:
+
+```
+pixelWidth: 1  →  "#"       (pixel fino)
+pixelWidth: 2  →  "##"      (pixel quadrado — default)
+pixelWidth: 3  →  "###"     (pixel largo)
+```
+
+### Configuracao
+
+**Global (game.yaml):**
+```yaml
+settings:
+  pixelWidth: 2    # default para todas as cameras
+```
+
+**Por Camera (override):**
+```csharp
+camera.PixelWidth = 1;  // UI com 1 char por pixel
+// Se nao setado, usa Game.DefaultPixelWidth
+```
+
+### FitToWidth
+
+Pixel.FitToWidth ajusta qualquer string pro pixelWidth usando repeticao ciclica:
+
+```
+"[]" com width 5 → "[][]["
+"123" com width 7 → "1231231"
+"[]" com width 1 → "["
+```
+
+### Fluxo
+
+```
+game.yaml (pixelWidth: 2)
+    |
+    v
+Game.DefaultPixelWidth = 2  (static, acessivel globalmente)
+    |
+    v
+Camera.PixelWidth (usa default OU override proprio)
+    |
+    v
+Camera.Draw() → Pixel.Draw(pixelWidth) → FitToWidth(chars, pixelWidth)
+```
+
 ## Loop e DeltaTime
 
 O `Loop` controla FPS e calcula o tempo entre frames.

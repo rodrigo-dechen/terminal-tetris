@@ -347,6 +347,7 @@ initialScene: assets/scenes/menu.scene.yaml
 
 settings:
   fps: 60
+  pixelWidth: 2    # largura do pixel em chars do terminal (default: 2)
 ```
 
 ## Setup em C# (Program.cs)

@@ -106,6 +106,7 @@ public class YamlGameConfig
 public class YamlGameSettings
 {
     public int Fps { get; set; } = 60;
+    public int PixelWidth { get; set; } = 2;
     public YamlTerminalSettings? Terminal { get; set; }
 }
 

@@ -2,10 +2,11 @@
 
 ## Visao Geral do Projeto
 
-Este projeto tem dois objetivos:
+Este projeto tem tres objetivos:
 
-1. **TerminalGameEngine** - Uma game engine reutilizavel para jogos no terminal
-2. **TerminalTetris** - Um clone de Tetris como prova de conceito
+1. **Aprender C# e programacao** - Objetivo principal. Cada feature e uma oportunidade de aprender conceitos novos
+2. **TerminalGameEngine** - Uma game engine reutilizavel para jogos no terminal
+3. **TerminalTetris** - Um clone de Tetris como prova de conceito
 
 ---
 
@@ -73,7 +74,7 @@ TerminalTetris/
 - [x] SceneManager
 - [x] Components basicos (Position, Sprite, Camera, Events, RigidBody)
 - [x] Systems (EventSystem, RenderSystem, CollisionSystem)
-- [x] Renderer (Image, Pixel)
+- [x] Renderer (Image, Pixel, pixelWidth configuravel)
 - [x] Loader YAML (SceneLoader, PrefabLoader, ComponentLoader)
 - [x] TypeRegistry (resolucao de tipos com namespace/using/aliases)
 - [x] Alias TGE para TerminalGameEngine
@@ -119,7 +120,7 @@ TerminalTetris/
 - [x] DynamicScene - cena criada pelo loader
 
 ### Integracao com Game
-- [x] `game.yaml` - configuracao do jogo (nome, versao, fps, cena inicial)
+- [x] `game.yaml` - configuracao do jogo (nome, versao, fps, pixelWidth, cena inicial)
 - [x] `Game.FromConfig()` - carrega config do YAML
 - [x] Registro de Systems no SceneLoader
 - [x] Registro de namespaces no TypeRegistry
@@ -226,12 +227,67 @@ Solucao: Pool de Prefabs
 
 ---
 
+## Super Meta - TIDE (Terminal IDE)
+
+**Objetivo de longo prazo:** Construir uma IDE no terminal usando a propria TerminalGameEngine.
+Arquitetura de plugins permite que a mesma base vire diferentes ferramentas.
+
+### Arquitetura
+
+```
+TIDE (Terminal IDE) — editor de codigo generico
+  |
+  +--- Core: Editor de texto, file explorer, tabs, terminal embutido
+  +--- Plugin: LSP Client (syntax highlighting, autocomplete, erros)
+  |      +--- Suporta qualquer linguagem: C#, PHP, Python, JS, etc.
+  |      +--- Usa Language Server Protocol (JSON-RPC, tudo local)
+  +--- Plugin: Git Integration
+  +--- Plugin: Terminal Embutido
+  |
+  +--- Plugin Pack: TGE Editor (transforma TIDE em game editor)
+         +--- Scene Viewer (preview visual de .scene.yaml)
+         +--- Prefab Editor (editar sprites visualmente)
+         +--- Entity Inspector (components em tempo real)
+         +--- Game Runner (rodar o jogo dentro da IDE)
+```
+
+### Pre-requisitos
+- [ ] Sistema de UI completo (Fase 2.5)
+- [ ] UI avancada: TextInput, TextArea multi-linha, List, ScrollView, Tabs
+- [ ] Layout system (split panels, resize)
+- [ ] Engine separada como library (Fase 3)
+- [ ] Cross-platform testado (Fase 4)
+- [ ] Sistema de plugins (carregar/descarregar funcionalidades)
+
+### TIDE MVP
+- [ ] Editor de texto com cursor, selecao, copiar/colar
+- [ ] LSP Client (syntax highlighting, autocomplete, erros — qualquer linguagem)
+- [ ] Explorador de arquivos (tree view)
+- [ ] Abas para multiplos arquivos
+- [ ] Terminal embutido
+- [ ] Integrar com `dotnet build` / `dotnet run`
+
+### TGE Editor Plugin
+- [ ] Preview visual de cenas YAML
+- [ ] Editor de prefabs/sprites
+- [ ] Inspector de entities/components
+- [ ] Game runner embutido
+
+### Potencial academico
+- Arquitetura de software (ECS aplicado a UI, sistema de plugins)
+- Sistemas graficos (rendering otimizado em terminal)
+- HCI (interface humano-computador em ambiente textual)
+- Protocolos (LSP — Language Server Protocol)
+- Performance (dirty rendering, double buffer)
+
+---
+
 ## Stack Tecnica
 
 - **Linguagem:** C# (.NET 10.0)
 - **Arquitetura:** ECS (Entity-Component-System)
 - **Input:** SharpHook
-- **Renderizacao:** ANSI escape codes (cores RGB)
+- **Renderizacao:** ANSI escape codes (cores RGB, pixelWidth configuravel)
 - **Dados:** YamlDotNet (cenas e prefabs em YAML)
 - **IDE:** JetBrains Rider
 - **Documentacao:** Markdown (README.md + /docs)

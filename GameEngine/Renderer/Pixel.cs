@@ -12,7 +12,7 @@ public class Pixel
 	{
 		Color   = color ?? new RgbColor(255, 255, 255);
 		BgColor = bgColor ?? new RgbColor(0, 0, 0);
-		Chars   = chars.Length == 1 ? new string(chars[0], 2) : chars;
+		Chars   = chars;
 	}
 
 	public Pixel(object? input, RgbColor? color = null, RgbColor? bgColor = null)
@@ -32,16 +32,15 @@ public class Pixel
 		}
 		else if (input is string s)
 		{
-			Chars = s.Length == 1 ? new string(s[0], 2) : s;
+			Chars = s;
 		}
 		else
 		{
-			var str = input.ToString() ?? " ";
-			Chars = str.Length == 1 ? new string(str[0], 2) : str;
+			Chars = input.ToString() ?? " ";
 		}
 	}
 
-	public void Draw(Pixel? prev = null)
+	public void Draw(int pixelWidth, Pixel? prev = null)
 	{
 		if(prev == null || prev.Color != Color)
 			Terminal.SetForegroundColor(Color);
@@ -49,8 +48,26 @@ public class Pixel
 		if(prev == null || prev.BgColor != BgColor)
 			Terminal.SetBackgroundColor(BgColor);
 
-		Terminal.Write(Chars);
+		Terminal.Write(FitToWidth(Chars, pixelWidth));
+	}
 
-		//Terminal.ResetColors();
+	/// <summary>
+	/// Ajusta uma string pro tamanho desejado usando repeticao ciclica.
+	/// "[]" com width 5 → "[][]["
+	/// "123" com width 7 → "1231231"
+	/// "[]" com width 1 → "["
+	/// </summary>
+	public static string FitToWidth(string chars, int width)
+	{
+		if (chars.Length == width) return chars;
+		if (chars.Length > width)  return chars[..width];
+
+		// Expande com loop ciclico
+		var result = new char[width];
+		for (int i = 0; i < width; i++)
+		{
+			result[i] = chars[i % chars.Length];
+		}
+		return new string(result);
 	}
 }
