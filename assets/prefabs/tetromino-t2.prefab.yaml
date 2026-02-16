@@ -1,4 +1,4 @@
-# Tetromino T - Rotação 2 (180°)
+# Tetromino T - Rotacao 2 (180 graus)
 name: TetrominoT2
 
 entity:
@@ -12,13 +12,10 @@ entity:
 
     - Sprite:
         image:
-          width: 4
-          height: 4
-          char: "[]"
-          color: { r: 128, g: 0, b: 128 }
-          pixels:
-            - 0, 0, 0, 0
-            - 0, 1, 0, 0
-            - 1, 1, 1, 0
-            - 0, 0, 0, 0
-
+          colors:
+            T: { char: "[]", fg: [128, 0, 128] }
+          sprite: |
+            . . . .
+            . T . .
+            T T T .
+            . . . .

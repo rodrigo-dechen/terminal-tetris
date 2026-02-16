@@ -92,6 +92,28 @@ public class YamlColor
 }
 
 // ============================================
+// Sprite (.sprite.yaml)
+// ============================================
+
+public class YamlSpriteFile
+{
+    public int? Width { get; set; }       // Validacao: confere contra o grid
+    public int? Height { get; set; }      // Validacao: confere contra o grid
+    public int? PixelWidth { get; set; }  // Override de pixelWidth por sprite
+    public object? Fg { get; set; }       // Foreground padrao: [r,g,b] ou {r:,g:,b:}
+    public object? Bg { get; set; }       // Background padrao: [r,g,b] ou {r:,g:,b:}
+    public Dictionary<string, YamlSpriteColor>? Colors { get; set; }
+    public string? Sprite { get; set; }
+}
+
+public class YamlSpriteColor
+{
+    public string Char { get; set; } = "[]";
+    public object? Fg { get; set; }   // [r,g,b] ou {r:,g:,b:}
+    public object? Bg { get; set; }   // [r,g,b] ou {r:,g:,b:}
+}
+
+// ============================================
 // Game Config (game.yaml)
 // ============================================
 

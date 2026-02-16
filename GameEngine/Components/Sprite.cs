@@ -12,6 +12,15 @@ public class Sprite: Component
 		set => images = value;
 	}
 
+	/// <summary>
+	/// Propriedade write-only para YAML: "image:" (singular) seta o primeiro frame.
+	/// Em YAML: image: { colors: ..., sprite: ... }
+	/// </summary>
+	public Image? Image
+	{
+		set { if (value != null) Images = [value]; }
+	}
+
 	public int     Index   { get; private set; } = 0;
 	public float   OriginX { get; set; }         = 0;
 	public float   OriginY { get; set; }         = 0;

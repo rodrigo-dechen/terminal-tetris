@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TerminalGameEngine;
+using TerminalGameEngine.Loader;
 
 namespace TerminalGameEngine.Renderer;
 
@@ -20,6 +21,12 @@ public class Image
 
 	public int Y1 => -OriginY;
 	public int Y2 => Y1 + Height - 1;
+
+	/// <summary>
+	/// Carrega um arquivo .sprite.yaml e retorna um Image.
+	/// Uso: var img = Image.FromSprite("assets/sprites/tetromino-t.sprite.yaml");
+	/// </summary>
+	public static Image FromSprite(string path) => SpriteLoader.Load(path);
 
 	public Image(int originX, int originY, int width, int height, IEnumerable<object?>? image = null)
 	{

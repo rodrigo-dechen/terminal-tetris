@@ -1,4 +1,4 @@
-# Tetromino S - Rotação 1
+# Tetromino S - Rotacao 1
 name: TetrominoS1
 
 entity:
@@ -12,13 +12,10 @@ entity:
 
     - Sprite:
         image:
-          width: 4
-          height: 4
-          char: "[]"
-          color: { r: 0, g: 255, b: 0 }
-          pixels:
-            - 0, 0, 0, 0
-            - 0, 1, 0, 0
-            - 0, 1, 1, 0
-            - 0, 0, 1, 0
-
+          colors:
+            S: { char: "[]", fg: [0, 255, 0] }
+          sprite: |
+            . . . .
+            . S . .
+            . S S .
+            . . S .

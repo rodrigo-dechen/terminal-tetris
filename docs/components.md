@@ -88,6 +88,28 @@ sprite.Visible = false;  // Esconde
 sprite.Visible = true;   // Mostra
 ```
 
+### Sprite via YAML
+
+O Sprite pode ser definido em YAML usando o formato visual de sprites:
+
+```yaml
+# Inline no prefab (formato visual)
+- Sprite:
+    image:
+      fg: [128, 0, 128]
+      colors:
+        T: { char: "[]" }
+      sprite: |
+        . . . .
+        T T T .
+        . T . .
+
+# Shorthand com arquivo externo
+- Sprite: assets/sprites/tetromino-t.sprite.yaml
+```
+
+A propriedade `image` (singular) e um atalho write-only que seta o primeiro frame do Sprite.
+
 ### Image
 
 Representa uma grade de pixels.
@@ -103,7 +125,76 @@ var imagem = new Image(0, 0, 4, 4, [
 
 // Merge de imagens
 var resultado = imagemFundo.Merge(imagemFrente, offsetX, offsetY);
+
+// Carregar de arquivo .sprite.yaml
+var img = Image.FromSprite("assets/sprites/tetromino-t.sprite.yaml");
 ```
+
+### Formato .sprite.yaml
+
+Sprites podem ser definidos em arquivos `.sprite.yaml` com formato visual legivel:
+
+```yaml
+# assets/sprites/tetromino-t.sprite.yaml
+
+width: 4              # Opcional — validacao (confere contra o grid)
+height: 3             # Opcional — validacao (confere contra o grid)
+pixelWidth: 2         # Opcional — override de pixelWidth por sprite
+fg: [128, 0, 128]     # Opcional — foreground padrao
+bg: [0, 0, 0]         # Opcional — background padrao
+
+colors:
+  T: { char: "[]" }                       # herda fg/bg padrao
+  X: { char: "##", fg: [255, 0, 0] }      # sobrescreve fg
+  Y: { char: "()", fg: { r: 0, g: 255, b: 0 } }  # formato dicionario
+
+sprite: |
+  . . . .
+  T T T .
+  . T . .
+```
+
+#### Simbolos Especiais
+
+| Simbolo | Significado | Resultado |
+|---------|-------------|-----------|
+| `.` | Transparente | `null` — o que tiver atras aparece |
+| `_` | Espaco opaco | Pixel com `" "` — cobre o que tiver atras |
+| Letra mapeada | Cor definida em `colors` | Pixel com char e cores do mapeamento |
+| Letra nao mapeada | Char direto | Pixel com a propria letra, usando fg/bg padrao |
+
+#### Cores (fg/bg)
+
+Aceitam dois formatos, tanto no nivel do arquivo quanto dentro de `colors`:
+
+```yaml
+# Array (compacto)
+fg: [128, 0, 128]
+
+# Dicionario (verbose)
+fg: { r: 128, g: 0, b: 128 }
+```
+
+#### Heranca de Cores
+
+Cores seguem uma hierarquia de prioridade:
+
+1. `fg`/`bg` definido no `colors` do simbolo (mais especifico)
+2. `fg`/`bg` definido no nivel do arquivo (padrao)
+3. Branco (fg) / Preto (bg) (fallback da engine)
+
+Isso permite definir a cor **uma vez** e todos os simbolos herdam:
+
+```yaml
+fg: [128, 0, 128]       # todos os simbolos usam essa cor
+colors:
+  T: { char: "[]" }     # herda fg do arquivo
+  X: { char: "##", fg: [255, 0, 0] }  # sobrescreve com vermelho
+```
+
+#### Validacao
+
+Se `width` e/ou `height` forem declarados, o SpriteLoader confere contra o grid real e loga um warning se nao bater. Uteis como documentacao e pra pegar erros de digitacao.
 
 ### Pixel
 

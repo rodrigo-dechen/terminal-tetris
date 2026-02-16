@@ -1,6 +1,5 @@
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
-using BindingFlags = global::System.Reflection.BindingFlags;
 
 namespace TerminalGameEngine.Loader;
 
@@ -76,7 +75,7 @@ public static class ComponentLoader
         // Aplica propriedades mescladas
         if (mergedProps.Count > 0)
         {
-            ApplyProperties(component, mergedProps);
+            SmartFactory.ApplyProperties(component, mergedProps);
         }
 
         return component;
@@ -121,69 +120,6 @@ public static class ComponentLoader
         }
 
         return result;
-    }
-
-    /// <summary>
-    /// Aplica propriedades de um dicionario a um objeto via reflection.
-    /// </summary>
-    private static void ApplyProperties(object target, Dictionary<string, object> props)
-    {
-        var type = target.GetType();
-
-        foreach (var (propName, value) in props)
-        {
-            // Tenta propriedade
-            var prop = type.GetProperty(propName, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
-            if (prop != null && prop.CanWrite)
-            {
-                var convertedValue = ConvertValue(value, prop.PropertyType);
-                prop.SetValue(target, convertedValue);
-                continue;
-            }
-
-            // Tenta campo
-            var field = type.GetField(propName, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
-            if (field != null)
-            {
-                var convertedValue = ConvertValue(value, field.FieldType);
-                field.SetValue(target, convertedValue);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Converte valor YAML para tipo C#.
-    /// </summary>
-    private static object? ConvertValue(object value, Type targetType)
-    {
-        if (value == null) return null;
-
-        // RgbColor
-        if (targetType == typeof(RgbColor) && value is Dictionary<object, object> colorDict)
-        {
-            return new RgbColor(
-                (byte)Convert.ToInt32(colorDict["r"]),
-                (byte)Convert.ToInt32(colorDict["g"]),
-                (byte)Convert.ToInt32(colorDict["b"])
-            );
-        }
-
-        // Enum
-        if (targetType.IsEnum && value is string enumStr)
-        {
-            return Enum.Parse(targetType, enumStr, ignoreCase: true);
-        }
-
-        // Tipos primitivos
-        if (targetType == typeof(int)) return Convert.ToInt32(value);
-        if (targetType == typeof(float)) return Convert.ToSingle(value);
-        if (targetType == typeof(double)) return Convert.ToDouble(value);
-        if (targetType == typeof(bool)) return Convert.ToBoolean(value);
-        if (targetType == typeof(string)) return value.ToString();
-        if (targetType == typeof(byte)) return (byte)Convert.ToInt32(value);
-
-        // Fallback
-        return Convert.ChangeType(value, targetType);
     }
 
     /// <summary>

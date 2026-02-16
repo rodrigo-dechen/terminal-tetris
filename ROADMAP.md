@@ -75,7 +75,9 @@ TerminalTetris/
 - [x] Components basicos (Position, Sprite, Camera, Events, RigidBody)
 - [x] Systems (EventSystem, RenderSystem, CollisionSystem)
 - [x] Renderer (Image, Pixel, pixelWidth configuravel)
-- [x] Loader YAML (SceneLoader, PrefabLoader, ComponentLoader)
+- [x] Loader YAML (SceneLoader, PrefabLoader, ComponentLoader, SpriteLoader)
+- [x] SmartFactory (centraliza reflection dos loaders, ConvertValue extensivel)
+- [x] SpriteLoader (formato visual .sprite.yaml com paleta de cores)
 - [x] TypeRegistry (resolucao de tipos com namespace/using/aliases)
 - [x] Alias TGE para TerminalGameEngine
 - [x] Component lifecycle: Initialized (auto-init ao entrar na Scene)
@@ -89,6 +91,7 @@ TerminalTetris/
 - [x] Cena Main com board visual
 - [x] GameBase component (carrega prefabs, queda automatica)
 - [x] Refatoracao: pastas Entities/, Tetrominoes/, Prefabs/ removidas → Components/
+- [x] Prefabs dos tetrominoes atualizados pro formato visual (.sprite.yaml inline)
 
 ---
 
@@ -302,7 +305,7 @@ TIDE (Terminal IDE) — editor de codigo generico
 | `docs/components.md` | Todos os components da engine (Position, Sprite, Camera, etc.) |
 | `docs/systems.md` | Systems (EventSystem, RenderSystem, CollisionSystem) |
 | `docs/events.md` | Sistema de eventos (Actions, Triggers) |
-| `docs/scene-format.md` | Schema YAML para .scene, .prefab, .comp (com namespace/using) |
+| `docs/scene-format.md` | Schema YAML para .scene, .prefab, .comp, .sprite (com namespace/using) |
 | `docs/input.md` | Sistema de input (Key, KeyEvent) |
 | `docs/ui-design.md` | Arquitetura do sistema de UI |
 

@@ -11,6 +11,7 @@ Sistema de arquivos YAML para definir cenas, prefabs e componentes de forma decl
 | `.scene.yaml` | Cena completa | Define entities, systems e estrutura do jogo |
 | `.prefab.yaml` | Entity reutilizavel | Template de entity com components |
 | `.comp.yaml` | Component reutilizavel | Preset de um component especifico |
+| `.sprite.yaml` | Sprite visual | Imagem legivel com paleta de cores |
 
 ---
 
@@ -205,7 +206,7 @@ A heranca e recursiva - um component pode estender outro que estende outro.
 ### Prefab: tetromino-t0.prefab.yaml
 
 ```yaml
-namespace: TerminalTetris.Tetrominoes
+namespace: TerminalTetris.Components
 using:
   - TGE.Components
 
@@ -213,7 +214,7 @@ name: TetrominoT0
 
 entity:
   components:
-    - Tetromino:
+    - TetrominoData:
         type: T
         color: { r: 128, g: 0, b: 128 }
         rotationIndex: 0
@@ -222,24 +223,52 @@ entity:
 
     - Sprite:
         image:
-          width: 4
-          height: 4
-          char: "[]"
-          color: { r: 128, g: 0, b: 128 }
-          pixels:
-            - 0, 0, 0, 0
-            - 0, 0, 0, 0
-            - 1, 1, 1, 0
-            - 0, 1, 0, 0
+          colors:
+            T: { char: "[]", fg: [128, 0, 128] }
+          sprite: |
+            . . . .
+            . . . .
+            T T T .
+            . T . .
+```
 
-    - RigidBody:
-        width: 4
-        height: 4
-        shape:
-          - 0, 0, 0, 0
-          - 0, 0, 0, 0
-          - 1, 1, 1, 0
-          - 0, 1, 0, 0
+### Sprite: formato visual (.sprite.yaml)
+
+Sprites podem ser definidos em arquivos `.sprite.yaml` com formato legivel.
+Veja [components.md](components.md#formato-spriteyaml) para documentacao completa do formato.
+
+```yaml
+# assets/sprites/exemplo.sprite.yaml
+
+fg: [128, 0, 128]     # foreground padrao
+bg: [0, 0, 0]         # background padrao (opcional)
+
+colors:
+  T: { char: "[]" }   # herda fg/bg padrao
+  X: { char: "##", fg: [255, 0, 0] }  # sobrescreve fg
+
+sprite: |
+  _ _ _ _ _
+  _ . . . _
+  _ T T T _
+  _ . T . _
+  _ _ _ _ _
+```
+
+Pode ser usado inline no prefab ou como arquivo externo:
+
+```yaml
+# Inline
+- Sprite:
+    image:
+      colors:
+        T: { char: "[]", fg: [128, 0, 128] }
+      sprite: |
+        T T T .
+        . T . .
+
+# Arquivo externo (shorthand)
+- Sprite: assets/sprites/tetromino-t.sprite.yaml
 ```
 
 ### Prefab: button.prefab.yaml
@@ -399,7 +428,11 @@ x: 10.5        # float
 
 ### Cores (RgbColor)
 ```yaml
+# Formato dicionario
 color: { r: 255, g: 128, b: 0 }
+
+# Formato array (em sprites)
+fg: [255, 128, 0]
 ```
 
 ### Enums
@@ -426,6 +459,7 @@ pixels:
 | `.scene.yaml` | Cena completa | menu.scene.yaml |
 | `.prefab.yaml` | Entity template | button.prefab.yaml |
 | `.comp.yaml` | Component preset | layout-button.comp.yaml |
+| `.sprite.yaml` | Sprite visual | tetromino-t.sprite.yaml |
 
 **namespace** = onde o arquivo mora (seus types locais)
 **using** = importa types de outros namespaces

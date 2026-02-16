@@ -296,7 +296,11 @@ visible: false
 ### Cores (RgbColor)
 
 ```yaml
+# Formato dicionario
 color: { r: 255, g: 128, b: 0 }
+
+# Formato array (em sprites)
+fg: [255, 128, 0]
 ```
 
 ### Posicao
@@ -318,12 +322,21 @@ textAlign: center      # TextAlign.Center
 tags:
   - enemy
   - boss
+```
 
-# Matriz (para sprites/collision)
-pixels:
-  - 0, 0, 0, 0
-  - 1, 1, 1, 0
-  - 0, 1, 0, 0
+### Sprites Visuais
+
+Sprites sao definidos com formato visual legivel. Veja [components.md](components.md#formato-spriteyaml) para documentacao completa.
+
+```yaml
+image:
+  fg: [128, 0, 128]
+  colors:
+    T: { char: "[]" }
+  sprite: |
+    . . . .
+    T T T .
+    . T . .
 ```
 
 ---
@@ -335,7 +348,7 @@ pixels:
 ```yaml
 # assets/prefabs/tetromino-t0.prefab.yaml
 
-namespace: TerminalTetris.Tetrominoes
+namespace: TerminalTetris.Components
 using:
   - TGE.Components
 
@@ -343,21 +356,22 @@ name: TetrominoT0
 
 entity:
   components:
-    - Tetromino:
+    - TetrominoData:
         type: T
+        color: { r: 128, g: 0, b: 128 }
         rotationIndex: 0
+        nextRotation: tetromino-t1.prefab.yaml
+        prevRotation: tetromino-t3.prefab.yaml
 
     - Sprite:
         image:
-          width: 3
-          height: 2
-          pixels:
-            - 1, 1, 1
-            - 0, 1, 0
-
-    - RigidBody:
-        width: 3
-        height: 2
+          colors:
+            T: { char: "[]", fg: [128, 0, 128] }
+          sprite: |
+            . . . .
+            . . . .
+            T T T .
+            . T . .
 ```
 
 ### Menu Scene

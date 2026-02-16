@@ -1,4 +1,4 @@
-# Tetromino O - Não rotaciona
+# Tetromino O - Nao rotaciona
 name: TetrominoO
 
 entity:
@@ -12,13 +12,10 @@ entity:
 
     - Sprite:
         image:
-          width: 4
-          height: 4
-          char: "[]"
-          color: { r: 255, g: 255, b: 0 }
-          pixels:
-            - 0, 0, 0, 0
-            - 0, 0, 0, 0
-            - 0, 1, 1, 0
-            - 0, 1, 1, 0
-
+          colors:
+            O: { char: "[]", fg: [255, 255, 0] }
+          sprite: |
+            . . . .
+            . . . .
+            . O O .
+            . O O .

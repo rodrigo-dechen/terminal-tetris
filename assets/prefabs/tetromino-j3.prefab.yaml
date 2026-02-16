@@ -1,4 +1,4 @@
-# Tetromino J - Rotação 3
+# Tetromino J - Rotacao 3
 name: TetrominoJ3
 
 entity:
@@ -12,13 +12,10 @@ entity:
 
     - Sprite:
         image:
-          width: 4
-          height: 4
-          char: "[]"
-          color: { r: 0, g: 0, b: 255 }
-          pixels:
-            - 0, 0, 0, 0
-            - 0, 1, 1, 0
-            - 0, 0, 1, 0
-            - 0, 0, 1, 0
-
+          colors:
+            J: { char: "[]", fg: [0, 0, 255] }
+          sprite: |
+            . . . .
+            . J J .
+            . . J .
+            . . J .
