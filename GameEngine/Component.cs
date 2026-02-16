@@ -4,8 +4,11 @@ namespace TerminalGameEngine;
 
 public abstract class Component: IGameLoop, IGameDraw
 {
-	public Scene?  Scene;
-	public Entity? Entity;
+	/// <summary>
+	/// Scene derivada do Entity — escala pela hierarquia automaticamente.
+	/// </summary>
+	public Scene?  Scene => Entity?.Scene;
+	public Entity? Entity { get; internal set; }
 
 	/// <summary>
 	/// Indica se o component já foi inicializado (OnCreate chamado com sucesso).

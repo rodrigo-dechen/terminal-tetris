@@ -43,7 +43,6 @@ public class Entity: IEntityManager, IComponentManager
 		foreach (var comp in entity.Components)
 		{
 			if (comp.Initialized) continue;
-			comp.Scene = scene;
 			comp.OnCreate();
 			comp.Initialized = true;
 		}
@@ -105,7 +104,6 @@ public class Entity: IEntityManager, IComponentManager
 		if (Scene == null)
 			return component;
 
-		component.Scene = Scene;
 		component.OnCreate();
 		component.Initialized = true;
 
@@ -122,7 +120,6 @@ public class Entity: IEntityManager, IComponentManager
 		// somente se a entidade estiver atrelada a uma sena os componentes serão iniciados
 		if (Scene != null){
 			foreach (var component in comps){
-				component.Scene = Scene;
 				component.OnCreate();
 				component.Initialized = true;
 			}
