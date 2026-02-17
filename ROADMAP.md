@@ -76,7 +76,7 @@ TerminalTetris/
   - [x] Triggers (Bind, Schedule, Repeat)
   - [x] Dispatcher
 - [x] SceneManager
-- [x] Components basicos (Position, Sprite, Camera, Events, RigidBody)
+- [x] Components basicos (Position, Sprite, Camera, Events, RigidBody, CollisionListener)
 - [x] Systems (EventSystem, RenderSystem, CollisionSystem)
 - [x] Renderer (Image, Pixel, pixelWidth configuravel)
 - [x] Loader YAML (SceneLoader, PrefabLoader, ComponentLoader, SpriteLoader)
@@ -101,6 +101,9 @@ TerminalTetris/
 - [x] SchemaRegistry.RegisterByTypeName — registro de schemas por nome via TypeRegistry
 - [x] Mecanismo de override de sistemas: dev pode substituir qualquer system da engine por um customizado
 - [x] Scene2D usa pipeline global (nao precisa mais registrar systems manualmente)
+- [x] RigidBody bitmap refatorado: byte[] → bool?[] (true=colisao, false=vazio explicito, null=transparente)
+- [x] RigidBody.Merge() — 2 overloads: Merge(RigidBody) para combinar bitmaps, Merge(bool?[], w, h, offset) para mascaras
+- [x] RigidBody indexers publicos (permite manipulacao externa do bitmap, ex: pilha do Tetris)
 
 ### Tetris
 - [x] Tetrominoes como .tetromino.yaml (schema customizado, T, I, O, S, Z, J, L com todas rotacoes)

@@ -14,7 +14,7 @@ public class RigidBody: Component
 
 	public int    Width  { get; private set; }
 	public int    Height { get; private set; }
-	public byte[] Board  { get; private set; }
+	public bool?[] Board  { get; private set; }
 
 	public int OriginX { get; set; } = 0;
 	public int OriginY { get; set; } = 0;
@@ -27,11 +27,11 @@ public class RigidBody: Component
 
 	public Action<RigidBody>? OnCollision { get; set; }
 
-	public RigidBody(int width, int height, byte[]? board = null, int originX = 0, int originY = 0)
+	public RigidBody(int width, int height, bool?[]? board = null, int originX = 0, int originY = 0)
 	{
 		Width   = width;
 		Height  = height;
-		Board   = board ?? Enumerable.Repeat((byte) 1, width * height).ToArray();
+		Board   = board ?? Enumerable.Repeat((bool?) true, width * height).ToArray();
 		OriginX = originX;
 		OriginY = originY;
 	}
@@ -54,7 +54,7 @@ public class RigidBody: Component
 		return y * width + x;
 	}
 
-	public byte? this[int x, int y, int ax = 0, int ay = 0]
+	public bool? this[int x, int y, int ax = 0, int ay = 0]
 	{
 		get
 		{
@@ -62,7 +62,7 @@ public class RigidBody: Component
 			if (!index.HasValue) return null;
 			return Board[index.Value];
 		}
-		protected set
+		set
 		{
 			if (!value.HasValue) return;
 			var index                              = PixelIndex(Width, Height, x, y, ax, ay);
@@ -70,16 +70,16 @@ public class RigidBody: Component
 		}
 	}
 
-	public byte? this[int index]
+	public bool? this[int index]
 	{
 		get => Board[index];
-		protected set
+		set
 		{
 			if (value.HasValue) Board[index] = value.Value;
 		}
 	}
 
-	public byte? GetGlobalPixel(int globalX, int globalY)
+	public bool? GetGlobalPixel(int globalX, int globalY)
 	{
 		var localX = globalX - X1;
 		var localY = globalY - Y1;
@@ -89,7 +89,7 @@ public class RigidBody: Component
 	public bool HasGlobalCollisionPixel(int globalX, int globalY)
 	{
 		var p = GetGlobalPixel(globalX, globalY);
-		return p.HasValue && (p.Value & 1) != 0;
+		return p.HasValue && p.Value == true;
 	}
 
 	public IEnumerable<(int X, int Y, int PixelIndex)> PixelStreamer()
@@ -122,14 +122,48 @@ public class RigidBody: Component
 	public bool BodyCollision(RigidBody other)
 	{
 		foreach (var (x, y, i) in PixelStreamer()){
-			if (this[i] is not{} a) continue;
+			if (this[i] is not {} a) continue;
 
-			if (other.GetGlobalPixel(x, y) is not{} b) continue;
+			if (other.GetGlobalPixel(x, y) is not {} b) continue;
 
-			if ((a & b & 1) != 0) return true;
+			if (a == true && b == true) return true;
 		}
 
 		return false;
+	}
+
+	/// <summary>
+	/// Mergeia outro RigidBody neste, usando posições globais.
+	/// null = transparente (não mexe), true/false = sobrescreve.
+	/// Uso: pilha.Merge(peça) ao fixar peça na pilha.
+	/// </summary>
+	public void Merge(RigidBody other)
+	{
+		foreach (var (x, y, i) in other.PixelStreamer())
+		{
+			var pixel = other[i];
+			if (pixel is null) continue;
+
+			var localX = x - X1;
+			var localY = y - Y1;
+			this[localX, localY] = pixel;
+		}
+	}
+
+	/// <summary>
+	/// Mergeia um array bool?[] neste RigidBody, com offset local.
+	/// null = transparente (não mexe), true/false = sobrescreve.
+	/// Uso: aplicar máscaras (line clear, etc.).
+	/// </summary>
+	public void Merge(bool?[] mask, int maskWidth, int maskHeight, int ax = 0, int ay = 0)
+	{
+		for (var y = 0; y < maskHeight; y++)
+		for (var x = 0; x < maskWidth; x++)
+		{
+			var pixel = mask[y * maskWidth + x];
+			if (pixel is null) continue;
+			this[x, y, ax, ay] = pixel;
+		}
 	}
 
 	public bool TestingCollisionWith(RigidBody other) =>

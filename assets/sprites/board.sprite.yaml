@@ -1,11 +1,13 @@
 # Board do Tetris - 12x20 (10 colunas jogaveis + 2 paredes)
-fg: [100, 100, 100]
-bg: [0, 0, 0]
+fg: [25, 25, 25]
+bg: [150, 150, 150]
 colors:
-  L: { char: "<!", fg: [200, 200, 200] }
-  R: { char: "!>", fg: [200, 200, 200] }
-  C: { char: "  ", bg: [25, 25, 25] }
-  E: { char: "  ", bg: [20, 20, 20] }
+  #L: { char: "<!", fg: [200, 200, 200] }
+  #R: { char: "!>", fg: [200, 200, 200] }
+  L: { char: "[]", bg: [200, 200, 200] }
+  R: { char: "[]", bg: [200, 200, 200] }
+  C: { char: "  ", bg: [35, 35, 35] }
+  E: { char: "  ", bg: [25, 25, 25] }
 sprite: |
   L C E C E C E C E C E R
   L C E C E C E C E C E R
@@ -27,3 +29,4 @@ sprite: |
   L C E C E C E C E C E R
   L C E C E C E C E C E R
   L C E C E C E C E C E R
+  L L L L L L L L L L L L
