@@ -4,8 +4,8 @@ bg: [0, 0, 0]
 colors:
   L: { char: "<!", fg: [200, 200, 200] }
   R: { char: "!>", fg: [200, 200, 200] }
-  C: { char: "  ", bg: [20, 20, 20] }
-  E: { char: "  ", bg: [15, 15, 15] }
+  C: { char: "  ", bg: [25, 25, 25] }
+  E: { char: "  ", bg: [20, 20, 20] }
 sprite: |
   L C E C E C E C E C E R
   L C E C E C E C E C E R

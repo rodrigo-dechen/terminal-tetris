@@ -125,6 +125,11 @@ public class YamlGameConfig
     public string? Version { get; set; }
     public string? InitialScene { get; set; }
     public YamlGameSettings? Settings { get; set; }
+
+    // Configuracao declarativa (substitui boilerplate do Program.cs)
+    public List<string>? Namespaces { get; set; }    // Namespaces do jogo pra resolver tipos
+    public List<string>? Schemas { get; set; }       // Schemas customizados por nome de tipo
+    public List<object>? Systems { get; set; }       // string = adicionar, dict = override
 }
 
 public class YamlGameSettings

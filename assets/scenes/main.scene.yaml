@@ -7,10 +7,6 @@ using:
 name: Main
 description: Cena principal do jogo
 
-systems:
-  - EventSystem
-  - RenderSystem
-
 entities:
   # Camera
   - name: camera

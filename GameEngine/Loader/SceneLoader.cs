@@ -44,19 +44,40 @@ public static class SceneLoader
 
     /// <summary>
     /// Cria uma Scene a partir dos dados YAML.
+    /// Injeta automaticamente os systems do pipeline global (Game.SystemPipeline).
     /// </summary>
     private static Scene CreateScene(YamlScene yamlScene, string sourcePath)
     {
         var scene = new DynamicScene(yamlScene.Name ?? "UnnamedScene");
 
-        // Adiciona Systems
+        // Injeta systems do pipeline global da engine
+        foreach (var (systemName, factory) in Game.SystemPipeline)
+        {
+            scene.AddSystem(factory());
+        }
+
+        // Systems extras da cena (opcional, aditivo — sem duplicar os do pipeline)
         if (yamlScene.Systems != null)
         {
+            var pipelineNames = new HashSet<string>(Game.SystemPipeline.Select(s => s.Name));
+
             foreach (var systemName in yamlScene.Systems)
             {
+                // Pula se ja foi injetado pelo pipeline
+                if (pipelineNames.Contains(systemName)) continue;
+
+                // Tenta pelo registry legado
                 if (SystemFactories.TryGetValue(systemName, out var factory))
                 {
                     scene.AddSystem(factory());
+                    continue;
+                }
+
+                // Tenta resolver por nome de tipo via TypeRegistry
+                var type = TypeRegistry.ResolveType(systemName, yamlScene.Namespace, yamlScene.Using);
+                if (type != null && typeof(ISystem).IsAssignableFrom(type))
+                {
+                    scene.AddSystem((ISystem)Activator.CreateInstance(type)!);
                 }
             }
         }

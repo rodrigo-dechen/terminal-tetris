@@ -1,4 +1,4 @@
-# Configuração do jogo
+# Configuracao do jogo
 name: Terminal Tetris
 version: 1.0.0
 
@@ -9,3 +9,17 @@ settings:
   fps: 60
   pixelWidth: 2
   logFile: debug.log
+
+# Namespaces do jogo (resolve tipos nos YAMLs)
+namespaces:
+  - TerminalTetris.Components
+  - TerminalTetris.Schemas
+
+# Schemas customizados
+schemas:
+  - TetrominoSchema
+
+# Systems customizados (opcional — engine systems sao automaticos)
+# Formato:
+#   - MeuSystem                   # adiciona system novo (antes do RenderSystem)
+#   - RenderSystem: MyGuiRenderer # substitui system da engine

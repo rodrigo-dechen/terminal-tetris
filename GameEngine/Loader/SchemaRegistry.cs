@@ -95,6 +95,27 @@ public static class SchemaRegistry
         return handler.ProcessCollection(path).Keys;
     }
 
+    /// <summary>
+    /// Registra um handler pelo nome do tipo.
+    /// Resolve via TypeRegistry, instancia com Activator.CreateInstance.
+    /// O tipo deve implementar ISchemaHandler e ter construtor sem parametros.
+    /// Usado pelo game.yaml para registro declarativo.
+    /// </summary>
+    public static void RegisterByTypeName(string typeName)
+    {
+        var type = TypeRegistry.ResolveType(typeName, null, null);
+        if (type == null)
+            throw new InvalidOperationException(
+                $"[SchemaRegistry] Tipo nao encontrado: {typeName}");
+
+        if (!typeof(ISchemaHandler).IsAssignableFrom(type))
+            throw new InvalidOperationException(
+                $"[SchemaRegistry] Tipo nao implementa ISchemaHandler: {typeName}");
+
+        var handler = (ISchemaHandler)Activator.CreateInstance(type)!;
+        Register(handler);
+    }
+
     /// <summary>Verifica se existe um handler para a extensão do arquivo.</summary>
     public static bool CanHandle(string path) => FindHandler(path) != null;
 

@@ -7,10 +7,6 @@ using:
 name: Game
 description: Cena de prototipagem do projeto
 
-systems:
-  - EventSystem
-  - RenderSystem
-
 entities:
   # Camera
   - name: camera

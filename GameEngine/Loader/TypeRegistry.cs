@@ -16,7 +16,9 @@ public static class TypeRegistry
     private static readonly List<string> DefaultNamespaces = new()
     {
         "TerminalGameEngine.Components",
-        "TerminalGameEngine.UI"
+        "TerminalGameEngine.UI",
+        "TerminalGameEngine.System",  // EventSystem, RenderSystem, CollisionSystem
+        "TerminalGameEngine.Loader"   // ISchemaHandler e derivados
     };
 
     // Cache de tipos ja resolvidos

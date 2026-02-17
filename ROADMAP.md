@@ -96,6 +96,11 @@ TerminalTetris/
   - API fluent: Scene.Find().ByName("x").HasComponent<T>().All()
   - Extension methods para Scene, Entity, IEnumerable<Entity>
 - [x] SceneLoader e PrefabLoader aplicam Name do YAML nas entities
+- [x] Pipeline de sistemas global (EventSystem, CollisionSystem, RenderSystem) — automatico em todas as cenas
+- [x] game.yaml declarativo: namespaces, schemas, system overrides (Program.cs virou 2 linhas)
+- [x] SchemaRegistry.RegisterByTypeName — registro de schemas por nome via TypeRegistry
+- [x] Mecanismo de override de sistemas: dev pode substituir qualquer system da engine por um customizado
+- [x] Scene2D usa pipeline global (nao precisa mais registrar systems manualmente)
 
 ### Tetris
 - [x] Tetrominoes como .tetromino.yaml (schema customizado, T, I, O, S, Z, J, L com todas rotacoes)
@@ -138,10 +143,14 @@ TerminalTetris/
 - [x] DynamicScene - cena criada pelo loader
 
 ### Integracao com Game
-- [x] `game.yaml` - configuracao do jogo (nome, versao, fps, pixelWidth, cena inicial)
-- [x] `Game.FromConfig()` - carrega config do YAML
-- [x] Registro de Systems no SceneLoader
-- [x] Registro de namespaces no TypeRegistry
+- [x] `game.yaml` - configuracao declarativa completa:
+  - Nome, versao, fps, pixelWidth, cena inicial, logFile
+  - Namespaces do jogo (resolve tipos nos YAMLs)
+  - Schemas customizados (por nome de tipo)
+  - System overrides (substituir/adicionar systems)
+- [x] `Game.FromConfig()` - carrega config do YAML e configura tudo automaticamente
+- [x] Pipeline de sistemas global com ordem fixa (Event → Collision → Render)
+- [x] Program.cs reduzido a 2 linhas (`FromConfig` + `Run`)
 - [x] Heranca de components (`extends` em .comp.yaml)
 - [x] Arquivos YAML copiados automaticamente para output
 - [x] TetrominoData component (concreto, substituiu ITetromino abstrato)
