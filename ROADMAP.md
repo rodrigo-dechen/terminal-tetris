@@ -38,7 +38,8 @@ TerminalTetris/
 |   +-- Event/               <- Sistema de Eventos (Actions, Triggers, Layers)
 |   +-- Input/               <- Entrada do usuario (Key, InputListener)
 |   +-- Interfaces/          <- Contratos (IGameLoop, IGameDraw)
-|   +-- Loader/              <- Carregadores YAML (Scene, Prefab, Component)
+|   +-- Loader/              <- Carregadores YAML (Scene, Prefab, Component, Sprite, Schema)
+|   +-- Query/               <- Entity Query System (CSS-like selectors + fluent API)
 |   +-- Renderer/            <- Renderizacao (Image, Pixel)
 |   +-- Scenes/              <- Cenas base (Scene2D)
 |   +-- System/              <- Systems do ECS
@@ -46,12 +47,15 @@ TerminalTetris/
 |
 +-- Components/              <- JOGO (namespace: TerminalTetris.Components)
 |   +-- GameBase.cs          <- Logica principal do jogo
-|   +-- TetrisBoard.cs       <- Board visual
-|   +-- TetrominoData.cs     <- Dados da peca (tipo, cor, rotacao)
-+-- Scenes/                  <- Cenas C# (temporario, futuro: so YAML)
+|   +-- TetrisBoard.cs       <- Board visual (carrega de .sprite.yaml)
+|   +-- TetrominoData.cs     <- Dados da peca (tipo, cor, TotalRotations)
++-- Schemas/                 <- Schemas customizados do jogo
+|   +-- TetrominoSchema.cs   <- Carrega .tetromino.yaml
 +-- assets/                  <- Arquivos declarativos YAML
-|   +-- scenes/              <- .scene.yaml
-|   +-- prefabs/             <- .prefab.yaml (pecas data-driven)
+|   +-- scenes/              <- .scene.yaml (cena ativa: main.scene.yaml)
+|   +-- sprites/             <- .sprite.yaml (board, etc.)
+|   +-- tetrominoes/         <- .tetromino.yaml (pecas com rotacoes)
+|   +-- prefabs/             <- .prefab.yaml (UI prefabs)
 |   +-- components/          <- .comp.yaml
 +-- docs/                    <- Documentacao da engine
 +-- GlobalUsings.cs          <- Alias: TGE = TerminalGameEngine
@@ -84,14 +88,25 @@ TerminalTetris/
 - [x] Component Active/Inactive (Systems ignoram via QueryComponents)
 - [x] QueryComponents com parametro `all` para ignorar filtro Active
 - [x] Deteccao de referencia circular em Entity.AddEntity()
+- [x] InitializeEntity com snapshot (evita "Collection was modified" quando OnCreate adiciona components)
+- [x] SchemaRegistry — schemas customizados (SchemaHandler<T> retorna Entity, SchemaCollectionHandler<T> retorna Dictionary)
+- [x] Entity Query System (CSS-like): Query("#name"), Query("[Component]"), Find().ByName().All()
+  - Seletores: #name, .tag, TypeName, [Component], atributos (^=, $=, *=), pseudo (:enabled, :nth-child)
+  - Combinadores: descendant, child (>), adjacent sibling (+), general sibling (~)
+  - API fluent: Scene.Find().ByName("x").HasComponent<T>().All()
+  - Extension methods para Scene, Entity, IEnumerable<Entity>
+- [x] SceneLoader e PrefabLoader aplicam Name do YAML nas entities
 
 ### Tetris
-- [x] Tetrominoes como YAML prefabs (T, I, O, S, Z, J, L com todas rotacoes)
-- [x] TetrominoData component (tipo, cor, rotacao, nextRotation, prevRotation)
-- [x] Cena Main com board visual
-- [x] GameBase component (carrega prefabs, queda automatica)
+- [x] Tetrominoes como .tetromino.yaml (schema customizado, T, I, O, S, Z, J, L com todas rotacoes)
+- [x] Cada tetromino = 1 entity com todas rotacoes como frames do Sprite (SetFrame)
+- [x] TetrominoData component (tipo, cor, TotalRotations)
+- [x] Cena Main 100% YAML (main.scene.yaml) — sem cena C# hardcoded
+- [x] GameBase component (carrega schemas, queda automatica)
+- [x] Board visual via board.sprite.yaml (colunas alternadas como guia)
+- [x] Origin (originX/originY) configuravel no .sprite.yaml e via Image.FromSprite()
 - [x] Refatoracao: pastas Entities/, Tetrominoes/, Prefabs/ removidas → Components/
-- [x] Prefabs dos tetrominoes atualizados pro formato visual (.sprite.yaml inline)
+- [x] Scenes/Main.cs removido (substituido por main.scene.yaml)
 
 ---
 
@@ -152,6 +167,36 @@ Solucao: Pool de Prefabs
 ## Fase 1 - Completar o Tetris MVP
 
 **Objetivo:** Ter um Tetris minimamente jogavel.
+
+### Organizacao de Entities
+
+```
+MainGame (Component: MainGame — cerebro do jogo)
+|
++--- Table (Sprite: background do campo)
+|    +--- Tetromino X        <- peca que esta caindo (TetrominoData)
+|    +--- LateralDireita     <- parede direita (RigidBody)
+|    +--- LateralEsquerda    <- parede esquerda (RigidBody)
+|    +--- Fundo              <- chao (RigidBody)
+|    +--- Pilha              <- blocos empilhados (RigidBody + Sprite)
+|
++--- HoldPiece (Sprite: background)
+|    +--- Tetromino X        <- peca segurada (TetrominoData)
+|
++--- ListNextPieces (Sprite: background)
+     +--- Position0 → Tetromino X
+     +--- Position1 → Tetromino X
+     +--- Position2 → Tetromino X
+     +--- Position3 → Tetromino X
+```
+
+- Table: campo 12x20 (10 colunas jogaveis + 2 paredes). Posicoes relativas ao Table.
+- Paredes/Fundo: entities com RigidBody — colisao via sistema de fisica, sem if/else manual.
+- Pilha: Sprite desenha blocos empilhados, RigidBody faz peca colidir com eles.
+- HoldPiece: area de segurar peca (swap com a peca atual).
+- ListNextPieces: fila de proximas pecas (4 posicoes, quantidade configuravel).
+
+### Tarefas
 
 - [x] Implementar todos os Tetrominoes (T, I, O, S, Z, J, L)
 - [ ] Randomizacao de pecas (bag system ou aleatorio)
@@ -227,6 +272,37 @@ Solucao: Pool de Prefabs
 - [x] Implementar alternativas para Linux/Mac (stty para echo/icanon)
 - [x] Cleanup do terminal no exit (ProcessExit + CancelKeyPress)
 - [ ] Testar em diferentes terminais (Linux, macOS, WSL)
+
+---
+
+## Fase 5 - Mod System
+
+**Objetivo de longo prazo:** Permitir que jogos feitos com a TGE recebam mods de terceiros.
+
+A engine ja tem a base: o sistema YAML declarativo (scenes, prefabs, sprites, components) e naturalmente moddavel — qualquer arquivo YAML novo pode ser carregado sem recompilar.
+
+### Nivel 1 — Data Mods (YAML)
+- [ ] Convencao de pasta `mods/` com subpastas por mod
+- [ ] `mod.yaml` com metadados (nome, versao, autor, descricao)
+- [ ] Engine escaneia e carrega mods automaticamente na inicializacao
+- [ ] Mods podem adicionar: prefabs, sprites, scenes, components (.comp.yaml)
+- [ ] Ordem de prioridade: mod sobrescreve assets do jogo base
+
+### Nivel 2 — Asset Mods (Sprites/Sons)
+- [ ] Mods podem substituir sprites existentes (reskin)
+- [ ] Mods podem adicionar novos sprites
+- [ ] Sistema de fallback: se o mod nao tem o asset, usa o do jogo base
+
+### Nivel 3 — Code Mods (DLLs)
+- [ ] Carregar DLLs externas com `Assembly.LoadFrom()`
+- [ ] Registrar tipos do mod no TypeRegistry automaticamente
+- [ ] Mods podem criar Components e Systems novos em C#
+- [ ] Sandbox/validacao basica (quais namespaces o mod pode acessar)
+
+### Nivel 4 — Scripting (Futuro distante)
+- [ ] Embutir interpretador de linguagem leve (Lua, MoonSharp, etc.)
+- [ ] Scripts podem criar Components simples sem compilar C#
+- [ ] Hot-reload de scripts em runtime
 
 ---
 

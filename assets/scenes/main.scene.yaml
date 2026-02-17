@@ -25,7 +25,5 @@ entities:
   - name: board
     position: { x: 16, y: 2 }
     components:
-      - TetrisBoard:
-          boardWidth: 12
-          boardHeight: 22
+      - TetrisBoard: {}
       - GameBase: {}

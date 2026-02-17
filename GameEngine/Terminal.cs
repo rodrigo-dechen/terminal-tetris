@@ -36,6 +36,9 @@ public static class Terminal
     private static readonly List<string> LogMessages = new();
     private const int MaxLogMessages = 10;
 
+    // Log file (redireciona logs pra arquivo em vez de mostrar na tela)
+    private static StreamWriter? _logWriter;
+
     // ==========================================
     // Setup
     // ==========================================
@@ -283,30 +286,72 @@ public static class Terminal
     // Logging (debug)
     // ==========================================
 
+    /// <summary>
+    /// Redireciona logs pra um arquivo em vez de mostrar na tela.
+    /// Configurável via game.yaml: settings.logFile: "debug.log"
+    /// </summary>
+    public static void SetLogFile(string path)
+    {
+        _logWriter?.Dispose();
+        _logWriter = new StreamWriter(path, append: false) { AutoFlush = true };
+        _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss}] Log iniciado: {path}");
+    }
+
+    /// <summary>Fecha o arquivo de log.</summary>
+    public static void CloseLogFile()
+    {
+        _logWriter?.Dispose();
+        _logWriter = null;
+    }
+
     public static void Log(string message)
     {
-        LogMessages.Add($"[LOG] {message}");
+        var formatted = $"[LOG] {message}";
+        if (_logWriter != null)
+        {
+            _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss}] {formatted}");
+            return;
+        }
+        LogMessages.Add(formatted);
         if (LogMessages.Count > MaxLogMessages)
             LogMessages.RemoveAt(0);
     }
 
     public static void Warning(string message)
     {
-        LogMessages.Add($"[WARN] {message}");
+        var formatted = $"[WARN] {message}";
+        if (_logWriter != null)
+        {
+            _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss}] {formatted}");
+            return;
+        }
+        LogMessages.Add(formatted);
         if (LogMessages.Count > MaxLogMessages)
             LogMessages.RemoveAt(0);
     }
 
     public static void Error(string message)
     {
-        LogMessages.Add($"[ERROR] {message}");
+        var formatted = $"[ERROR] {message}";
+        if (_logWriter != null)
+        {
+            _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss}] {formatted}");
+            return;
+        }
+        LogMessages.Add(formatted);
         if (LogMessages.Count > MaxLogMessages)
             LogMessages.RemoveAt(0);
     }
 
     public static void Write(string label, string message, RgbColor color)
     {
-        LogMessages.Add($"[{label}] {message}");
+        var formatted = $"[{label}] {message}";
+        if (_logWriter != null)
+        {
+            _logWriter.WriteLine($"[{DateTime.Now:HH:mm:ss}] {formatted}");
+            return;
+        }
+        LogMessages.Add(formatted);
         if (LogMessages.Count > MaxLogMessages)
             LogMessages.RemoveAt(0);
     }

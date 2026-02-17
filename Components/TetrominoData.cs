@@ -4,8 +4,11 @@ using TerminalGameEngine.Renderer;
 namespace TerminalTetris.Components;
 
 /// <summary>
-/// Dados do tetromino, preenchidos pelo YAML prefab via reflection.
+/// Dados do tetromino, preenchidos pelo TetrominoSchema.
 /// Não contém lógica — apenas dados que descrevem a peça.
+///
+/// Rotação: sprite.SetFrame(index) troca o visual.
+/// Índices são circulares: 0 → 1 → 2 → 3 → 0
 /// </summary>
 public class TetrominoData : Component
 {
@@ -18,9 +21,6 @@ public class TetrominoData : Component
     /// <summary>Índice da rotação atual (0, 1, 2, 3)</summary>
     public int RotationIndex { get; set; } = 0;
 
-    /// <summary>Nome do arquivo prefab para a próxima rotação</summary>
-    public string NextRotation { get; set; } = "";
-
-    /// <summary>Nome do arquivo prefab para a rotação anterior</summary>
-    public string PrevRotation { get; set; } = "";
+    /// <summary>Total de rotações disponíveis</summary>
+    public int TotalRotations { get; set; } = 1;
 }

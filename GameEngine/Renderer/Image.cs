@@ -28,6 +28,12 @@ public class Image
 	/// </summary>
 	public static Image FromSprite(string path) => SpriteLoader.Load(path);
 
+	/// <summary>
+	/// Carrega um arquivo .sprite.yaml, sobrescrevendo a origin.
+	/// Uso: var img = Image.FromSprite("assets/sprites/tetromino-t.sprite.yaml", 1, 2);
+	/// </summary>
+	public static Image FromSprite(string path, int originX, int originY) => SpriteLoader.Load(path, originX, originY);
+
 	public Image(int originX, int originY, int width, int height, IEnumerable<object?>? image = null)
 	{
 		if (width <= 0) throw new ArgumentException("Width must be greater than 0");

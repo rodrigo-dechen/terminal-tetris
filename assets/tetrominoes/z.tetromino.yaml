@@ -1,0 +1,17 @@
+type: Z
+color: [255, 0, 0]
+char: "[]"
+rotations:
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . . . .
+      Z Z . .
+      . Z Z .
+
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . . Z .
+      . Z Z .
+      . Z . .

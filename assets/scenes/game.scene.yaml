@@ -1,0 +1,112 @@
+# Cena principal do Tetris
+namespace: TerminalTetris.Scenes
+using:
+  - TGE.Components
+  - TerminalTetris.Components
+
+name: Game
+description: Cena de prototipagem do projeto
+
+systems:
+  - EventSystem
+  - RenderSystem
+
+entities:
+  # Camera
+  - name: camera
+    components:
+      - Camera:
+          terminalX: 0
+          terminalY: 0
+          width: 45
+          height: 26
+
+  # Board do Tetris
+  - name: ManinGame
+    components:
+      - MainGame
+        
+    entities:
+
+      - name: Table
+        components:
+          - Sprite: background
+
+        entities:
+
+          - name: Tetromino X # x quer diser que pode ser qualquer tretominio
+            components:
+              - TetrominoData
+
+          - name: LateralDireita
+            components:
+              - RigidBody
+
+          - name: LateralEsqueda
+            components:
+              - RigidBody
+
+          - name: fundo
+            components:
+              - RigidBody
+
+          - name: pilha
+            components:
+              # o RigidBody e o Sprite são para interagie com o bloco que cai e ter um lugar onde a pilha de pessas é desenhada
+              - RigidBody
+              - Sprite 
+  
+      - name: HoldPice
+        components:
+          - Sprite: background
+
+        entities:
+
+          - name: Tetromino X # peça que esta sendo segurada
+            components:
+              - TetrominoData
+  
+  
+      - name: ListNextPices
+        components:
+          - Sprite: background
+
+        entities:
+
+          - name: Position0
+            components:
+              # não sei se vai ter componente
+    
+            entities:
+              - name: Tetromino X # peça na posição 0
+                components:
+                  - TetrominoData
+
+          - name: Position1
+            components:
+            # não sei se vai ter componente
+            
+            entities:
+              - name: Tetromino X # peça na posição 1
+                components:
+                  - TetrominoData
+
+          - name: Position2
+            components:
+            # não sei se vai ter componente
+            
+            entities:
+              - name: Tetromino X # peça na posição 2
+                components:
+                  - TetrominoData
+
+          - name: Position3
+            components:
+            # não sei se vai ter componente
+            
+            entities:
+              - name: Tetromino X # peça na posição 3
+                components:
+                  - TetrominoData
+              
+          # não decidi o total de posições

@@ -1,6 +1,7 @@
 using TerminalGameEngine;
 using TerminalGameEngine.Loader;
 using TerminalGameEngine.System;
+using TerminalTetris.Schemas;
 
 // ==========================================
 // Setup do Jogo
@@ -17,6 +18,8 @@ SceneLoader.RegisterSystem<EventSystem>("EventSystem");
 SceneLoader.RegisterSystem<RenderSystem>("RenderSystem");
 SceneLoader.RegisterSystem<CollisionSystem>("CollisionSystem");
 
-// Temporário: usa cena em código para testar
-game.SetScene(new TerminalTetris.Scenes.Main());
+// Registra schemas customizados
+SchemaRegistry.Register(new TetrominoSchema());
+
+// Roda usando a cena definida no game.yaml (initialScene)
 game.Run();

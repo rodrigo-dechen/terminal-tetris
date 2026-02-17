@@ -1,0 +1,31 @@
+type: T
+color: [128, 0, 128]
+char: "[]"
+rotations:
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . . . .
+      T T T .
+      . T . .
+
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . T . .
+      T T . .
+      . T . .
+
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . T . .
+      T T T .
+      . . . .
+
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . T . .
+      . T T .
+      . T . .

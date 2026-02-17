@@ -1,0 +1,10 @@
+type: O
+color: [255, 255, 0]
+char: "[]"
+rotations:
+  - origin: [1, 2]
+    sprite: |
+      . . . .
+      . . . .
+      . O O .
+      . O O .

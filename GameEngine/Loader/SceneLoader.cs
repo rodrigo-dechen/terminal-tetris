@@ -104,6 +104,10 @@ public static class SceneLoader
             }
         }
 
+        // Aplica nome
+        if (data.Name != null)
+            entity.Name = data.Name;
+
         // Aplica posicao
         if (data.Position != null)
         {

@@ -100,6 +100,8 @@ public class YamlSpriteFile
     public int? Width { get; set; }       // Validacao: confere contra o grid
     public int? Height { get; set; }      // Validacao: confere contra o grid
     public int? PixelWidth { get; set; }  // Override de pixelWidth por sprite
+    public int? OriginX { get; set; }     // Origem X da imagem (ponto de referencia)
+    public int? OriginY { get; set; }     // Origem Y da imagem (ponto de referencia)
     public object? Fg { get; set; }       // Foreground padrao: [r,g,b] ou {r:,g:,b:}
     public object? Bg { get; set; }       // Background padrao: [r,g,b] ou {r:,g:,b:}
     public Dictionary<string, YamlSpriteColor>? Colors { get; set; }
@@ -129,6 +131,7 @@ public class YamlGameSettings
 {
     public int Fps { get; set; } = 60;
     public int PixelWidth { get; set; } = 2;
+    public string? LogFile { get; set; }      // Redireciona logs pra arquivo (ex: "debug.log")
     public YamlTerminalSettings? Terminal { get; set; }
 }
 

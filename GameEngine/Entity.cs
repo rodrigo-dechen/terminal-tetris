@@ -40,14 +40,17 @@ public class Entity: IEntityManager, IComponentManager
 	/// </summary>
 	internal static void InitializeEntity(Entity entity, Scene scene)
 	{
-		foreach (var comp in entity.Components)
+		// Snapshot: OnCreate() pode adicionar novos components à entity
+		var pending = entity.Components.Where(c => !c.Initialized).ToList();
+		foreach (var comp in pending)
 		{
-			if (comp.Initialized) continue;
 			comp.OnCreate();
 			comp.Initialized = true;
 		}
 
-		foreach (var child in entity.Entities)
+		// Snapshot: OnCreate() pode adicionar filhos à entity
+		var children = entity.Entities.ToList();
+		foreach (var child in children)
 			InitializeEntity(child, scene);
 	}
 

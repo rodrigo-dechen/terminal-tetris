@@ -23,12 +23,15 @@ public class GameBase: Component
 
 		events.triggers.Bind(Key.A.Down(), "DownMove");
 
-		// Carrega peça do prefab YAML
-		tetromino = PrefabLoader.Instantiate("assets/prefabs/tetromino-o.prefab.yaml");
-		Scene!.AddEntity(tetromino); // engine inicializa components automaticamente
+		// Carrega peça do schema YAML (1 entity com todas as rotações como frames)
+		tetromino = SchemaRegistry.Instantiate("assets/tetrominoes/o.tetromino.yaml");
+		Scene!.AddEntity(tetromino);
 
-		tetromino.Position.X = 22;
-		tetromino.Position.Y = 10;
+		// Com origin (1,2): Position é onde o pivot da peça fica
+		// Board começa em (16,2), área jogável colunas 17-26
+		// Coluna 5 do campo = 16 + 5 = 21
+		tetromino.Position.X = 21;
+		tetromino.Position.Y = 0;
 
 		scheduleFigureMove = events.triggers.Schedule("FigureMove", cicleTime);
 	}
@@ -43,8 +46,9 @@ public class GameBase: Component
 	{
 		tetromino.Position.Y += 1;
 
-		if (tetromino.Position.Y > 24){
-			tetromino.Position.Y = 2;
+		// Board: Y=2 (topo) até Y=21 (fundo = 2 + 20 - 1)
+		if (tetromino.Position.Y > 20){
+			tetromino.Position.Y = 0;
 		}
 	}
 }

@@ -11,6 +11,8 @@ namespace TerminalGameEngine.Loader;
 ///   width: 4              # Opcional — validacao (confere contra o grid)
 ///   height: 4             # Opcional — validacao (confere contra o grid)
 ///   pixelWidth: 2         # Opcional — override de pixelWidth por sprite
+///   originX: 1            # Opcional — origem X da imagem (default: 0)
+///   originY: 2            # Opcional — origem Y da imagem (default: 0)
 ///   fg: [128, 0, 128]     # Opcional — foreground padrao pra todos os simbolos
 ///   bg: [0, 0, 0]         # Opcional — background padrao pra todos os simbolos
 ///   colors:
@@ -56,6 +58,18 @@ public static class SpriteLoader
 	}
 
 	/// <summary>
+	/// Carrega um arquivo .sprite.yaml, sobrescrevendo a origin.
+	/// Util quando a origin depende do contexto (ex: rotacao de peca).
+	/// </summary>
+	public static Image Load(string path, int originX, int originY)
+	{
+		var yaml = File.ReadAllText(path);
+		var spriteFile = Deserializer.Deserialize<YamlSpriteFile>(yaml);
+
+		return ParseSpriteFile(spriteFile, originX, originY);
+	}
+
+	/// <summary>
 	/// Parseia dados inline do prefab YAML (formato dicionario).
 	/// Usado pelo SmartFactory.ConvertValue quando o valor e um dicionario
 	/// com chaves "colors" e "sprite".
@@ -91,7 +105,11 @@ public static class SpriteLoader
 		var declaredWidth  = data.TryGetValue("width", out var w) ? Convert.ToInt32(w) : (int?)null;
 		var declaredHeight = data.TryGetValue("height", out var h) ? Convert.ToInt32(h) : (int?)null;
 
-		return BuildImage(colors, spriteText, defaultFg, defaultBg, declaredWidth, declaredHeight);
+		// Extrai origin
+		var originX = data.TryGetValue("originX", out var ox) ? Convert.ToInt32(ox) : 0;
+		var originY = data.TryGetValue("originY", out var oy) ? Convert.ToInt32(oy) : 0;
+
+		return BuildImage(colors, spriteText, defaultFg, defaultBg, declaredWidth, declaredHeight, originX, originY);
 	}
 
 	/// <summary>
@@ -115,15 +133,19 @@ public static class SpriteLoader
 
 	/// <summary>
 	/// Converte YamlSpriteFile deserializado em Image.
+	/// originX/originY opcionais sobrescrevem o que estiver no YAML.
 	/// </summary>
-	private static Image ParseSpriteFile(YamlSpriteFile spriteFile)
+	private static Image ParseSpriteFile(YamlSpriteFile spriteFile, int? overrideOriginX = null, int? overrideOriginY = null)
 	{
 		var colors     = spriteFile.Colors ?? new Dictionary<string, YamlSpriteColor>();
 		var spriteText = spriteFile.Sprite ?? "";
 		var defaultFg  = ParseRgbColor(spriteFile.Fg) ?? DefaultFg;
 		var defaultBg  = ParseRgbColor(spriteFile.Bg) ?? DefaultBg;
 
-		return BuildImage(colors, spriteText, defaultFg, defaultBg, spriteFile.Width, spriteFile.Height);
+		var originX = overrideOriginX ?? spriteFile.OriginX ?? 0;
+		var originY = overrideOriginY ?? spriteFile.OriginY ?? 0;
+
+		return BuildImage(colors, spriteText, defaultFg, defaultBg, spriteFile.Width, spriteFile.Height, originX, originY);
 	}
 
 	/// <summary>
@@ -140,13 +162,15 @@ public static class SpriteLoader
 	///
 	/// Simbolos sem mapeamento em colors → Pixel(simbolo) com fg/bg padrao.
 	/// </summary>
-	private static Image BuildImage(
+	public static Image BuildImage(
 		Dictionary<string, YamlSpriteColor> colors,
 		string spriteText,
 		RgbColor defaultFg,
 		RgbColor defaultBg,
 		int? declaredWidth = null,
-		int? declaredHeight = null)
+		int? declaredHeight = null,
+		int originX = 0,
+		int originY = 0)
 	{
 		// Parseia linhas do sprite (ignora linhas vazias)
 		var lines = spriteText
@@ -155,7 +179,7 @@ public static class SpriteLoader
 			.ToList();
 
 		if (lines.Count == 0)
-			return new Image(0, 0, 1, 1);
+			return new Image(originX, originY, 1, 1);
 
 		// Parseia tokens de cada linha
 		var grid = lines
@@ -215,7 +239,7 @@ public static class SpriteLoader
 			}
 		}
 
-		return new Image(0, 0, width, height, pixels);
+		return new Image(originX, originY, width, height, pixels);
 	}
 
 	/// <summary>
@@ -224,7 +248,7 @@ public static class SpriteLoader
 	///   - Dicionario: { r: 128, g: 0, b: 128 }  (Dictionary de object ou string)
 	///   - null se o valor nao e reconhecido
 	/// </summary>
-	private static RgbColor? ParseRgbColor(object? value)
+	public static RgbColor? ParseRgbColor(object? value)
 	{
 		if (value == null) return null;
 

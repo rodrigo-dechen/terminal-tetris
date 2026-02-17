@@ -1,0 +1,17 @@
+type: I
+color: [0, 255, 255]
+char: "[]"
+rotations:
+  - origin: [2, 2]
+    sprite: |
+      . . . .
+      . . . .
+      I I I I
+      . . . .
+
+  - origin: [1, 2]
+    sprite: |
+      . I . .
+      . I . .
+      . I . .
+      . I . .

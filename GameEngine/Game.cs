@@ -76,6 +76,10 @@ public class Game
 		Loop.Fps = config?.Settings?.Fps ?? 60;
 		DefaultPixelWidth = config?.Settings?.PixelWidth ?? 2;
 
+		// Redireciona logs pra arquivo se configurado
+		if (!string.IsNullOrEmpty(config?.Settings?.LogFile))
+			Terminal.SetLogFile(config.Settings.LogFile);
+
 		// Carrega cena inicial
 		Scene? scene = null;
 
