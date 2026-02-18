@@ -2,7 +2,7 @@
 
 public class RigidBody: Component
 {
-	private Position? position; // referência ao componente Position da entidade
+	[Auto] private Position? position;
 
 	private int X  => (position == null? 0: (int) MathF.Round(position.X - OriginX));
 	private int X1 => X - OriginX;
@@ -34,11 +34,6 @@ public class RigidBody: Component
 		Board   = board ?? Enumerable.Repeat((bool?) true, width * height).ToArray();
 		OriginX = originX;
 		OriginY = originY;
-	}
-
-	public override void OnCreate()
-	{
-		position = Entity?.GetComponent<Position>();
 	}
 
 	public override void OnDestroy()

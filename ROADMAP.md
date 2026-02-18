@@ -104,6 +104,9 @@ TerminalTetris/
 - [x] RigidBody bitmap refatorado: byte[] → bool?[] (true=colisao, false=vazio explicito, null=transparente)
 - [x] RigidBody.Merge() — 2 overloads: Merge(RigidBody) para combinar bitmaps, Merge(bool?[], w, h, offset) para mascaras
 - [x] RigidBody indexers publicos (permite manipulacao externa do bitmap, ex: pilha do Tetris)
+- [x] [Auto] attribute — injecao automatica de dependencias entre components (antes do OnCreate)
+- [x] Component.Name — identifica components (setavel via YAML, usado pelo [Auto])
+- [x] AutoInjector com cache por tipo — reflection so na primeira instancia de cada tipo
 
 ### Tetris
 - [x] Tetrominoes como .tetromino.yaml (schema customizado, T, I, O, S, Z, J, L com todas rotacoes)

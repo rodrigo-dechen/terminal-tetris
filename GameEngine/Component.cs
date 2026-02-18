@@ -5,6 +5,13 @@ namespace TerminalGameEngine;
 public abstract class Component: IGameLoop, IGameDraw
 {
 	/// <summary>
+	/// Nome opcional do component. Usado pelo [Auto] para resolver dependencias
+	/// quando existem multiplos components do mesmo tipo na mesma Entity.
+	/// Pode ser setado via YAML ou codigo.
+	/// </summary>
+	public string? Name { get; set; }
+
+	/// <summary>
 	/// Scene derivada do Entity — escala pela hierarquia automaticamente.
 	/// </summary>
 	public Scene?  Scene => Entity?.Scene;

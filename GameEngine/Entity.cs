@@ -44,6 +44,7 @@ public class Entity: IEntityManager, IComponentManager
 		var pending = entity.Components.Where(c => !c.Initialized).ToList();
 		foreach (var comp in pending)
 		{
+			AutoInjector.Inject(comp);
 			comp.OnCreate();
 			comp.Initialized = true;
 		}
@@ -107,6 +108,7 @@ public class Entity: IEntityManager, IComponentManager
 		if (Scene == null)
 			return component;
 
+		AutoInjector.Inject(component);
 		component.OnCreate();
 		component.Initialized = true;
 
@@ -123,6 +125,7 @@ public class Entity: IEntityManager, IComponentManager
 		// somente se a entidade estiver atrelada a uma sena os componentes serão iniciados
 		if (Scene != null){
 			foreach (var component in comps){
+				AutoInjector.Inject(component);
 				component.OnCreate();
 				component.Initialized = true;
 			}
